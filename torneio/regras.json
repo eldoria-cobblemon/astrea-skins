@@ -153,8 +153,13 @@
       },
       {
         "nome": "Diglett",
+        "forma": "Normal",
+        "texto": "Diglett (o de Alola pode)"
+      },
+      {
+        "nome": "Tangela",
         "so": true,
-        "texto": "Diglett (e o de Alola)"
+        "texto": "Tangela"
       },
       {
         "nome": "Shellder",
