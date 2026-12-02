@@ -121,6 +121,8 @@ function opcoesPokemon() {
       img: `<img class="mini" src="https://play.pokemonshowdown.com/sprites/gen5/${esc(o.spr)}.png" loading="lazy" onerror="this.onerror=null;this.src='https://play.pokemonshowdown.com/sprites/gen5/${esc(o.sp)}.png'" alt="">`,
       direita: `#${o.num} · ${o.tp.map(tipoNome).join('/')}`, cor: tipoCor(o.tp[0]),
     }));
+    // lista fechada (Little Cup): quem pode vem primeiro, o resto riscado depois
+    if (ctx.pkSomente) cacheOpPk = [...cacheOpPk.filter((op) => !op.motivo), ...cacheOpPk.filter((op) => op.motivo)];
   }
   // monotype: com o tipo do time escolhido, quem não é do tipo aparece riscado
   if (!ctx.mono.ativo || !estado?.tipo) return cacheOpPk;
