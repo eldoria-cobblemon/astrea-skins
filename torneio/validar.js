@@ -80,6 +80,13 @@ export function preparar(regras, dados) {
   ctx.pkLiberados = (P.liberados || []).map(regraPk);
   for (const r of [...ctx.pkProibidos, ...ctx.pkLiberados]) if (!acharEspecie(r.nome)) anota('Pokémon', r.nome);
   ctx.casaPk = casa;
+  // "somente": lista fechada de Pokémon/formas (ids do dados.json). Usado no Little Cup (só o 1º estágio que evolui).
+  ctx.pkSomente = null;
+  if (P.somente?.lista) {
+    ctx.pkSomente = new Set(P.somente.lista);
+    ctx.pkSomenteMotivo = P.somente.motivo || 'Fora da lista deste torneio';
+    for (const k of P.somente.lista) if (!ctx.pk.has(k)) anota('Pokémon (somente)', k);
+  }
 
   // Habilidades
   ctx.habProibidas = new Set();
@@ -128,6 +135,12 @@ export function preparar(regras, dados) {
     semEspecieRepetida: true, semItemRepetido: true, golpeForaDaLista: 'aviso',
     ...(R.ficha || {}),
   };
+  // itens que podem repetir mesmo com "sem item repetido" (ex.: Eviolite no Little Cup)
+  ctx.itemRepetivel = new Set((ctx.ficha.itensRepetiveis || []).map((n) => {
+    const id = tid(n);
+    if (!ctx.item.has(id)) anota('Item (repetível)', n);
+    return id;
+  }));
   return ctx;
 }
 
@@ -145,6 +158,7 @@ export function motivoPokemon(ctx, o) {
     if (r.so || !base || base.sp === o.sp) return 'Proibido';
     return `Proibido (linha do ${base.n})`;
   }
+  if (ctx.pkSomente && !ctx.pkSomente.has(o.k)) return ctx.pkSomenteMotivo;
   return null;
 }
 
@@ -246,7 +260,7 @@ export function validar(ctx, inscricao) {
       const it = ctx.item.get(s.item);
       const mi = motivoItem(ctx, s.item);
       if (mi) e('item', `${it?.n || s.item}: ${mi}`);
-      if (F.semItemRepetido) {
+      if (F.semItemRepetido && !ctx.itemRepetivel.has(s.item)) {
         if (itens.has(s.item)) e('item', `Item repetido (já está no ${itens.get(s.item) + 1}º)`);
         else itens.set(s.item, i);
       }
