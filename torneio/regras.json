@@ -7,12 +7,12 @@
     "Batalha simples",
     "Little Cup: só o 1º estágio",
     "Leva 6, escolhe 4",
-    "Nível 50",
+    "Nível 5",
     "Eviolite pode repetir",
     "Tera liberada",
     "Jogo limpo, sem stall e sem sorte"
   ],
-  "nivel": 50,
+  "nivel": 5,
   "inscricoes": {
     "abertas": true,
     "avisoFechada": "As inscrições deste torneio estão fechadas. Fique de olho no Discord pro próximo!",
@@ -45,7 +45,7 @@
     {
       "titulo": "Formato",
       "itens": [
-        "**Batalha simples** (1 Pokémon em campo de cada lado), **nível 50**. Inscreve **6 Pokémon**, joga com **4**.",
+        "**Batalha simples** (1 Pokémon em campo de cada lado), **nível 5**. Inscreve **6 Pokémon**, joga com **4**.",
         "**Team preview:** os dois mostram as 6 espécies um pro outro, escolhem 4, deixam só eles na party e começam a batalha. O 1º da party entra primeiro.",
         "Sem Pokémon repetido. **Sem item repetido, menos a Eviolite**: ela pode estar no time inteiro.",
         "Partida única em todas as fases. **Só a final é melhor de 3.** Tem disputa de 3º lugar.",
@@ -132,7 +132,7 @@
   ],
   "aceites": [
     "Li e aceito o regulamento.",
-    "Nível 50, só Pokémon do Little Cup, sem Pokémon repetido e sem item repetido (menos Eviolite)."
+    "Nível 5, só Pokémon do Little Cup, sem Pokémon repetido e sem item repetido (menos Eviolite)."
   ],
   "pokemon": {
     "gruposProibidos": [
@@ -745,6 +745,10 @@
         "Fillet Away",
         "Clangorous Soul",
         "Simple Beam"
+      ],
+      "Dano fixo": [
+        "Dragon Rage",
+        "Sonic Boom"
       ]
     }
   },
