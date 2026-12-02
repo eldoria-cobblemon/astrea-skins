@@ -1,8 +1,9 @@
 {
   "id": "campeonato-little-cup-2026-12",
   "nome": "Campeonato Little Cup",
-  "subtitulo": "Data e horário no Discord · Regulamento e ficha de inscrição",
+  "subtitulo": "Sábado, 05/12 às 19h · Regulamento e ficha de inscrição",
   "resumo": [
+    "05/12 às 19h",
     "Batalha simples",
     "Little Cup: só o 1º estágio",
     "Leva 6, escolhe 4",
@@ -14,7 +15,8 @@
   "nivel": 50,
   "inscricoes": {
     "abertas": true,
-    "avisoFechada": "As inscrições deste torneio estão fechadas. Fique de olho no Discord pro próximo!"
+    "avisoFechada": "As inscrições deste torneio estão fechadas. Fique de olho no Discord pro próximo!",
+    "fechaEm": "2026-12-05T17:00:00-03:00"
   },
   "premios": [
     {
