@@ -1,73 +1,58 @@
 {
-  "id": "campeonato-little-cup-2026-12",
-  "nome": "Campeonato Little Cup",
-  "subtitulo": "Sábado, 05/12 às 19h · Regulamento e ficha de inscrição",
+  "id": "campeonato-mega-natdex-2026-12",
+  "nome": "Campeonato Mega Singles",
+  "subtitulo": "Sábado, 12/12 às 19h · Regras oficiais do Showdown ([Gen 9] National Dex)",
   "resumo": [
-    "05/12 às 19h",
+    "12/12 às 19h",
     "Batalha simples",
-    "Little Cup: só o 1º estágio",
-    "Leva 6, escolhe 4",
-    "Nível 5",
-    "Eviolite pode repetir",
-    "Tera liberada",
-    "Jogo limpo, sem stall e sem sorte"
+    "6 contra 6",
+    "Nível 100",
+    "Megas liberadas",
+    "Z-Moves liberados",
+    "Sem Tera",
+    "Regras do Showdown (National Dex)"
   ],
-  "nivel": 5,
+  "nivel": 100,
   "inscricoes": {
     "abertas": true,
     "avisoFechada": "As inscrições deste torneio estão fechadas. Fique de olho no Discord pro próximo!",
-    "fechaEm": "2026-12-05T17:00:00-03:00"
+    "fechaEm": "2026-12-12T17:00:00-03:00"
   },
   "premios": [
     {
       "lugar": "1º lugar",
-      "valor": "R$ 200",
+      "valor": "CobbleDollars + Lucky Block Celeste",
       "cor": "ouro"
     },
     {
       "lugar": "2º lugar",
-      "valor": "R$ 150",
+      "valor": "CobbleDollars + Lucky Block Branco",
       "cor": "prata"
     },
     {
       "lugar": "3º lugar",
-      "valor": "R$ 100",
+      "valor": "CobbleDollars + Lucky Block Branco",
       "cor": "bronze"
-    },
-    {
-      "lugar": "Quem jogar",
-      "valor": "1 Lucky Block Branco",
-      "cor": "eter"
     }
   ],
-  "premiosNota": "Lucky Block Branco pra quem jogar pelo menos uma partida. Dinheiro pago pela staff depois da final.",
+  "premiosNota": "Prêmios pagos pela staff no jogo depois da final.",
   "regulamento": [
     {
       "titulo": "Formato",
       "itens": [
-        "**Batalha simples** (1 Pokémon em campo de cada lado), **nível 5**. Inscreve **6 Pokémon**, joga com **4**.",
-        "**Team preview:** os dois mostram as 6 espécies um pro outro, escolhem 4, deixam só eles na party e começam a batalha. O 1º da party entra primeiro.",
-        "Sem Pokémon repetido. **Sem item repetido, menos a Eviolite**: ela pode estar no time inteiro.",
-        "Partida única em todas as fases. **Só a final é melhor de 3.** Tem disputa de 3º lugar.",
-        "**Time travado:** o time da ficha vale o campeonato inteiro. Só muda quais 4 você leva e a ordem.",
-        "Sem Mega, Z-Move e Dynamax."
+        "**Batalha simples, 6 contra 6, nível 100.** Regras oficiais do Pokémon Showdown, formato **[Gen 9] National Dex**.",
+        "**Team preview:** os dois mostram as 6 espécies um pro outro e jogam com as 6. Só muda a ordem (o 1º da party entra primeiro).",
+        "**Sem Pokémon repetido** (Species Clause). **Item pode repetir** (como no Showdown).",
+        "**Time travado:** o time da ficha vale o campeonato inteiro.",
+        "Partida única em todas as fases. **Só a final é melhor de 3.** Tem disputa de 3º lugar."
       ]
     },
     {
-      "titulo": "Little Cup",
+      "titulo": "Mega e Z-Move",
+      "auto": "mega",
       "itens": [
-        "**Só o 1º estágio de uma linha que ainda evolui:** Bulbasaur, Pichu, Azurill, Pawniard, Growlithe de Hisui...",
-        "**Não pode:** estágio do meio ou final (Pikachu, Ivysaur, Bisharp) e Pokémon que não evolui (Tauros, Rotom, Smeargle).",
-        "Na ficha, quem não pode aparece **riscado com o motivo**.",
-        "**Dica:** o Cobblemon pergunta antes de evoluir. É só recusar. A **Eviolite** (+50% de Defesa e Defesa Especial) só funciona em quem ainda evolui, então ela é a cara deste torneio."
-      ]
-    },
-    {
-      "titulo": "Tera",
-      "auto": "tera",
-      "itens": [
-        "**1 Tera por partida**, em qualquer turno.",
-        "**O Pokémon que usa a Tera pode mudar** a cada partida. **O tipo Tera não muda:** é o da ficha."
+        "**1 Mega por partida** e **1 Z-Move por partida** (pode usar os dois na mesma partida, em Pokémon diferentes).",
+        "**Sem Tera** (Terastal Clause) e sem Dynamax."
       ]
     },
     {
@@ -87,13 +72,13 @@
       "auto": "itens"
     },
     {
-      "titulo": "Na partida",
+      "titulo": "Na partida (cláusulas do Showdown)",
       "itens": [
-        "**60 s por turno.** Estourou: perde o turno. Estourou 3 vezes: perde a partida.",
-        "**Limite de 50 turnos.** Ganha quem tiver mais Pokémon de pé; empatou, mais HP somado (%).",
-        "Os dois zeraram no mesmo turno por Explosion, Self-Destruct, Misty Explosion, Memento ou Final Gambit: perde quem usou.",
-        "Caiu a conexão: perde, a não ser que o adversário aceite recomeçar.",
-        "Bug: a staff pode mandar recomeçar. Abusar de bug desclassifica.",
+        "**Sleep Clause:** não pode deixar **2 Pokémon do adversário dormindo** ao mesmo tempo. Fez dormir o 2º: perde a partida. (Rest no próprio Pokémon não conta.)",
+        "**OHKO e Evasion Clause:** golpes de nocaute direto e de esquiva, e habilidades/itens de esquiva, proibidos (listas acima).",
+        "**Endless Battle Clause:** proibido prender a partida de propósito sem fim (ex.: loop de Leppa Berry + Recycle). A staff decide.",
+        "**Regra da casa (não é do Showdown):** 90 s por turno; estourou 3 vezes, perde. Limite de 100 turnos: ganha quem tiver mais Pokémon de pé; empatou, mais HP somado (%).",
+        "Caiu a conexão: perde, a não ser que o adversário aceite recomeçar. Bug: a staff pode mandar recomeçar. Abusar de bug desclassifica.",
         "A staff confere o time antes de cada partida. Time diferente da ficha perde.",
         "Caso não previsto: a staff decide. Desrespeito ou combinar resultado desclassifica."
       ]
@@ -106,11 +91,8 @@
     "golpesMax": 4,
     "itemObrigatorio": false,
     "semEspecieRepetida": true,
-    "semItemRepetido": true,
-    "golpeForaDaLista": "aviso",
-    "itensRepetiveis": [
-      "Eviolite"
-    ]
+    "semItemRepetido": false,
+    "golpeForaDaLista": "aviso"
   },
   "campos": [
     {
@@ -132,623 +114,353 @@
   ],
   "aceites": [
     "Li e aceito o regulamento.",
-    "Nível 5, só Pokémon do Little Cup, sem Pokémon repetido e sem item repetido (menos Eviolite)."
+    "Nível 100, sem Pokémon repetido, Mega e Z-Move dentro das regras."
   ],
   "pokemon": {
-    "gruposProibidos": [
-      "lendario",
-      "mitico",
-      "ultra_besta",
-      "paradoxo"
-    ],
-    "notaGrupos": {
-      "lendario": "Todos, inclusive trio dos lagos, Regis, Landorus, Tornadus, Thundurus, Tesouros da Ruína, Leais, Ogerpon, Kubfu/Urshifu, Type: Null/Silvally, Cosmog e família, Tapus, Terapagos."
-    },
+    "gruposProibidos": [],
     "proibidos": [
-      "Corsola",
       {
-        "nome": "Vulpix",
+        "nome": "Mewtwo",
         "so": true,
-        "texto": "Vulpix (e o de Alola)"
+        "texto": "Mewtwo"
       },
       {
-        "nome": "Diglett",
+        "nome": "Sneasler",
+        "so": true,
+        "texto": "Sneasler"
+      },
+      {
+        "nome": "Lugia",
+        "so": true,
+        "texto": "Lugia"
+      },
+      {
+        "nome": "Ho-Oh",
+        "so": true,
+        "texto": "Ho-Oh"
+      },
+      {
+        "nome": "Kyogre",
+        "so": true,
+        "texto": "Kyogre"
+      },
+      {
+        "nome": "Groudon",
+        "so": true,
+        "texto": "Groudon"
+      },
+      {
+        "nome": "Rayquaza",
+        "so": true,
+        "texto": "Rayquaza"
+      },
+      {
+        "nome": "Dialga",
+        "so": true,
+        "texto": "Dialga"
+      },
+      {
+        "nome": "Palkia",
+        "so": true,
+        "texto": "Palkia"
+      },
+      {
+        "nome": "Giratina",
+        "so": true,
+        "texto": "Giratina"
+      },
+      {
+        "nome": "Darkrai",
+        "so": true,
+        "texto": "Darkrai"
+      },
+      {
+        "nome": "Arceus",
+        "so": true,
+        "texto": "Arceus"
+      },
+      {
+        "nome": "Reshiram",
+        "so": true,
+        "texto": "Reshiram"
+      },
+      {
+        "nome": "Zekrom",
+        "so": true,
+        "texto": "Zekrom"
+      },
+      {
+        "nome": "Genesect",
+        "so": true,
+        "texto": "Genesect"
+      },
+      {
+        "nome": "Yveltal",
+        "so": true,
+        "texto": "Yveltal"
+      },
+      {
+        "nome": "Xerneas",
+        "so": true,
+        "texto": "Xerneas"
+      },
+      {
+        "nome": "Solgaleo",
+        "so": true,
+        "texto": "Solgaleo"
+      },
+      {
+        "nome": "Lunala",
+        "so": true,
+        "texto": "Lunala"
+      },
+      {
+        "nome": "Pheromosa",
+        "so": true,
+        "texto": "Pheromosa"
+      },
+      {
+        "nome": "Magearna",
+        "so": true,
+        "texto": "Magearna"
+      },
+      {
+        "nome": "Marshadow",
+        "so": true,
+        "texto": "Marshadow"
+      },
+      {
+        "nome": "Naganadel",
+        "so": true,
+        "texto": "Naganadel"
+      },
+      {
+        "nome": "Dracovish",
+        "so": true,
+        "texto": "Dracovish"
+      },
+      {
+        "nome": "Dragapult",
+        "so": true,
+        "texto": "Dragapult"
+      },
+      {
+        "nome": "Zacian",
+        "so": true,
+        "texto": "Zacian"
+      },
+      {
+        "nome": "Eternatus",
+        "so": true,
+        "texto": "Eternatus"
+      },
+      {
+        "nome": "Spectrier",
+        "so": true,
+        "texto": "Spectrier"
+      },
+      {
+        "nome": "Espathra",
+        "so": true,
+        "texto": "Espathra"
+      },
+      {
+        "nome": "Palafin",
+        "so": true,
+        "texto": "Palafin"
+      },
+      {
+        "nome": "Baxcalibur",
+        "so": true,
+        "texto": "Baxcalibur"
+      },
+      {
+        "nome": "Flutter Mane",
+        "so": true,
+        "texto": "Flutter Mane"
+      },
+      {
+        "nome": "Roaring Moon",
+        "so": true,
+        "texto": "Roaring Moon"
+      },
+      {
+        "nome": "Iron Bundle",
+        "so": true,
+        "texto": "Iron Bundle"
+      },
+      {
+        "nome": "Chien-Pao",
+        "so": true,
+        "texto": "Chien-Pao"
+      },
+      {
+        "nome": "Chi-Yu",
+        "so": true,
+        "texto": "Chi-Yu"
+      },
+      {
+        "nome": "Annihilape",
+        "so": true,
+        "texto": "Annihilape"
+      },
+      {
+        "nome": "Walking Wake",
+        "so": true,
+        "texto": "Walking Wake"
+      },
+      {
+        "nome": "Gouging Fire",
+        "so": true,
+        "texto": "Gouging Fire"
+      },
+      {
+        "nome": "Koraidon",
+        "so": true,
+        "texto": "Koraidon"
+      },
+      {
+        "nome": "Miraidon",
+        "so": true,
+        "texto": "Miraidon"
+      },
+      {
+        "nome": "Ursaluna",
+        "forma": "Bloodmoon",
+        "texto": "Ursaluna Lua de Sangue (o normal pode)"
+      },
+      {
+        "nome": "Deoxys",
         "forma": "Normal",
-        "texto": "Diglett (o de Alola pode)"
+        "texto": "Deoxys (forma normal)"
       },
       {
-        "nome": "Tangela",
-        "so": true,
-        "texto": "Tangela"
+        "nome": "Deoxys",
+        "forma": "Attack",
+        "texto": "Deoxys Ataque"
       },
       {
-        "nome": "Shellder",
-        "so": true,
-        "texto": "Shellder"
+        "nome": "Deoxys",
+        "forma": "Speed",
+        "texto": "Deoxys Velocidade"
       },
       {
-        "nome": "Gastly",
-        "so": true,
-        "texto": "Gastly"
+        "nome": "Shaymin",
+        "forma": "Sky",
+        "texto": "Shaymin Céu (o normal pode)"
       },
       {
-        "nome": "Voltorb",
-        "forma": "Hisui",
-        "texto": "Voltorb de Hisui (o normal pode)"
+        "nome": "Darmanitan",
+        "forma": "Galar",
+        "texto": "Darmanitan de Galar"
       },
       {
-        "nome": "Porygon",
-        "so": true,
-        "texto": "Porygon"
+        "nome": "Landorus",
+        "forma": "Normal",
+        "texto": "Landorus Encarnado (o Therian pode)"
       },
       {
-        "nome": "Yanma",
-        "so": true,
-        "texto": "Yanma"
+        "nome": "Kyurem",
+        "forma": "Black",
+        "texto": "Kyurem Negro"
       },
       {
-        "nome": "Murkrow",
-        "so": true,
-        "texto": "Murkrow"
+        "nome": "Kyurem",
+        "forma": "White",
+        "texto": "Kyurem Branco"
       },
       {
-        "nome": "Misdreavus",
-        "so": true,
-        "texto": "Misdreavus"
+        "nome": "Zygarde",
+        "forma": "Normal",
+        "texto": "Zygarde 50%"
       },
       {
-        "nome": "Girafarig",
-        "so": true,
-        "texto": "Girafarig"
+        "nome": "Zygarde",
+        "forma": "50%-C",
+        "texto": "Zygarde 50% (Power Construct)"
       },
       {
-        "nome": "Dunsparce",
-        "so": true,
-        "texto": "Dunsparce"
+        "nome": "Necrozma",
+        "forma": "Dusk-Mane",
+        "texto": "Necrozma Juba Crepuscular"
       },
       {
-        "nome": "Sneasel",
-        "so": true,
-        "texto": "Sneasel (e o de Hisui)"
+        "nome": "Necrozma",
+        "forma": "Dawn-Wings",
+        "texto": "Necrozma Asas da Alvorada"
       },
       {
-        "nome": "Stantler",
-        "so": true,
-        "texto": "Stantler"
+        "nome": "Urshifu",
+        "forma": "Normal",
+        "texto": "Urshifu Golpe Único (o Golpe Fluido pode)"
       },
       {
-        "nome": "Magby",
-        "so": true,
-        "texto": "Magby"
+        "nome": "Calyrex",
+        "forma": "Ice",
+        "texto": "Calyrex Cavaleiro de Gelo"
       },
       {
-        "nome": "Meditite",
-        "so": true,
-        "texto": "Meditite"
+        "nome": "Calyrex",
+        "forma": "Shadow",
+        "texto": "Calyrex Cavaleiro Sombrio"
       },
       {
-        "nome": "Snivy",
-        "so": true,
-        "texto": "Snivy"
+        "nome": "Ogerpon",
+        "forma": "Hearthflame",
+        "texto": "Ogerpon Fornalha"
       },
       {
-        "nome": "Scraggy",
-        "so": true,
-        "texto": "Scraggy"
-      },
-      {
-        "nome": "Rufflet",
-        "so": true,
-        "texto": "Rufflet"
-      },
-      {
-        "nome": "Vullaby",
-        "so": true,
-        "texto": "Vullaby"
-      },
-      {
-        "nome": "Cutiefly",
-        "so": true,
-        "texto": "Cutiefly"
-      },
-      {
-        "nome": "Flittle",
-        "so": true,
-        "texto": "Flittle"
-      },
-      {
-        "nome": "Scyther",
-        "so": true,
-        "texto": "Scyther"
-      },
-      {
-        "nome": "Gligar",
-        "so": true,
-        "texto": "Gligar"
-      },
-      {
-        "nome": "Qwilfish",
-        "forma": "Hisui",
-        "texto": "Qwilfish de Hisui (o normal pode)"
-      },
-      {
-        "nome": "Duraludon",
-        "so": true,
-        "texto": "Duraludon"
+        "nome": "Ogerpon",
+        "forma": "Hearthflame-Tera",
+        "texto": "Ogerpon Fornalha (Tera)"
       }
     ],
     "liberados": [],
-    "notaLinha": "Bans do Little Cup (fortes demais pro formato). Corsola vale pra linha inteira, inclusive a de Galar.",
-    "somente": {
-      "motivo": "Little Cup: só o 1º estágio que ainda evolui",
-      "lista": [
-        "bulbasaur",
-        "charmander",
-        "squirtle",
-        "caterpie",
-        "weedle",
-        "pidgey",
-        "rattata",
-        "rattata-alola",
-        "spearow",
-        "ekans",
-        "sandshrew",
-        "sandshrew-alola",
-        "nidoranf",
-        "nidoranm",
-        "vulpix",
-        "vulpix-alola",
-        "zubat",
-        "oddish",
-        "paras",
-        "venonat",
-        "diglett",
-        "diglett-alola",
-        "meowth",
-        "meowth-alola",
-        "meowth-galar",
-        "psyduck",
-        "mankey",
-        "growlithe",
-        "growlithe-hisui",
-        "poliwag",
-        "abra",
-        "machop",
-        "bellsprout",
-        "tentacool",
-        "geodude",
-        "geodude-alola",
-        "ponyta",
-        "ponyta-galar",
-        "slowpoke",
-        "slowpoke-galar",
-        "magnemite",
-        "farfetchd-galar",
-        "doduo",
-        "seel",
-        "grimer",
-        "grimer-alola",
-        "shellder",
-        "gastly",
-        "onix",
-        "drowzee",
-        "krabby",
-        "voltorb",
-        "voltorb-hisui",
-        "exeggcute",
-        "cubone",
-        "lickitung",
-        "koffing",
-        "rhyhorn",
-        "tangela",
-        "horsea",
-        "goldeen",
-        "staryu",
-        "scyther",
-        "magikarp",
-        "eevee",
-        "porygon",
-        "omanyte",
-        "kabuto",
-        "dratini",
-        "chikorita",
-        "cyndaquil",
-        "totodile",
-        "sentret",
-        "hoothoot",
-        "ledyba",
-        "spinarak",
-        "chinchou",
-        "pichu",
-        "cleffa",
-        "igglybuff",
-        "togepi",
-        "natu",
-        "mareep",
-        "hoppip",
-        "aipom",
-        "sunkern",
-        "yanma",
-        "wooper",
-        "wooper-paldea",
-        "murkrow",
-        "misdreavus",
-        "girafarig",
-        "pineco",
-        "dunsparce",
-        "gligar",
-        "snubbull",
-        "qwilfish-hisui",
-        "sneasel",
-        "sneasel-hisui",
-        "teddiursa",
-        "slugma",
-        "swinub",
-        "corsola-galar",
-        "remoraid",
-        "houndour",
-        "phanpy",
-        "stantler",
-        "tyrogue",
-        "smoochum",
-        "elekid",
-        "magby",
-        "larvitar",
-        "treecko",
-        "torchic",
-        "mudkip",
-        "poochyena",
-        "zigzagoon",
-        "zigzagoon-galar",
-        "wurmple",
-        "lotad",
-        "seedot",
-        "taillow",
-        "wingull",
-        "ralts",
-        "surskit",
-        "shroomish",
-        "slakoth",
-        "nincada",
-        "whismur",
-        "makuhita",
-        "azurill",
-        "nosepass",
-        "skitty",
-        "aron",
-        "meditite",
-        "electrike",
-        "gulpin",
-        "carvanha",
-        "wailmer",
-        "numel",
-        "spoink",
-        "trapinch",
-        "cacnea",
-        "swablu",
-        "barboach",
-        "corphish",
-        "baltoy",
-        "lileep",
-        "anorith",
-        "feebas",
-        "shuppet",
-        "duskull",
-        "wynaut",
-        "snorunt",
-        "spheal",
-        "clamperl",
-        "bagon",
-        "beldum",
-        "turtwig",
-        "chimchar",
-        "piplup",
-        "starly",
-        "bidoof",
-        "kricketot",
-        "shinx",
-        "budew",
-        "cranidos",
-        "shieldon",
-        "burmy",
-        "combee",
-        "buizel",
-        "cherubi",
-        "shellos",
-        "drifloon",
-        "buneary",
-        "glameow",
-        "chingling",
-        "stunky",
-        "bronzor",
-        "bonsly",
-        "mimejr",
-        "happiny",
-        "gible",
-        "munchlax",
-        "riolu",
-        "hippopotas",
-        "skorupi",
-        "croagunk",
-        "finneon",
-        "mantyke",
-        "snover",
-        "snivy",
-        "tepig",
-        "oshawott",
-        "patrat",
-        "lillipup",
-        "purrloin",
-        "pansage",
-        "pansear",
-        "panpour",
-        "munna",
-        "pidove",
-        "blitzle",
-        "roggenrola",
-        "woobat",
-        "drilbur",
-        "timburr",
-        "tympole",
-        "sewaddle",
-        "venipede",
-        "cottonee",
-        "petilil",
-        "basculin-whitestriped",
-        "sandile",
-        "darumaka",
-        "darumaka-galar",
-        "dwebble",
-        "scraggy",
-        "yamask",
-        "yamask-galar",
-        "tirtouga",
-        "archen",
-        "trubbish",
-        "zorua",
-        "zorua-hisui",
-        "minccino",
-        "gothita",
-        "solosis",
-        "ducklett",
-        "vanillite",
-        "deerling",
-        "karrablast",
-        "foongus",
-        "frillish",
-        "joltik",
-        "ferroseed",
-        "klink",
-        "tynamo",
-        "elgyem",
-        "litwick",
-        "axew",
-        "cubchoo",
-        "shelmet",
-        "mienfoo",
-        "golett",
-        "pawniard",
-        "rufflet",
-        "vullaby",
-        "deino",
-        "larvesta",
-        "chespin",
-        "fennekin",
-        "froakie",
-        "bunnelby",
-        "fletchling",
-        "scatterbug",
-        "litleo",
-        "flabebe",
-        "skiddo",
-        "pancham",
-        "espurr",
-        "honedge",
-        "spritzee",
-        "swirlix",
-        "inkay",
-        "binacle",
-        "skrelp",
-        "clauncher",
-        "helioptile",
-        "tyrunt",
-        "amaura",
-        "goomy",
-        "phantump",
-        "pumpkaboo",
-        "pumpkaboo-large",
-        "pumpkaboo-small",
-        "pumpkaboo-super",
-        "bergmite",
-        "noibat",
-        "rowlet",
-        "litten",
-        "popplio",
-        "pikipek",
-        "yungoos",
-        "grubbin",
-        "crabrawler",
-        "cutiefly",
-        "rockruff",
-        "rockruff-dusk",
-        "mareanie",
-        "mudbray",
-        "dewpider",
-        "fomantis",
-        "morelull",
-        "salandit",
-        "stufful",
-        "bounsweet",
-        "wimpod",
-        "sandygast",
-        "jangmoo",
-        "grookey",
-        "scorbunny",
-        "sobble",
-        "skwovet",
-        "rookidee",
-        "blipbug",
-        "nickit",
-        "gossifleur",
-        "wooloo",
-        "chewtle",
-        "yamper",
-        "rolycoly",
-        "applin",
-        "silicobra",
-        "arrokuda",
-        "toxel",
-        "sizzlipede",
-        "clobbopus",
-        "sinistea",
-        "hatenna",
-        "impidimp",
-        "milcery",
-        "snom",
-        "cufant",
-        "duraludon",
-        "dreepy",
-        "sprigatito",
-        "fuecoco",
-        "quaxly",
-        "lechonk",
-        "tarountula",
-        "nymble",
-        "pawmi",
-        "tandemaus",
-        "fidough",
-        "smoliv",
-        "nacli",
-        "charcadet",
-        "tadbulb",
-        "wattrel",
-        "maschiff",
-        "shroodle",
-        "bramblin",
-        "toedscool",
-        "capsakid",
-        "rellor",
-        "flittle",
-        "tinkatink",
-        "wiglett",
-        "finizen",
-        "varoom",
-        "glimmet",
-        "greavard",
-        "cetoddle",
-        "frigibax",
-        "gimmighoul",
-        "gimmighoul-roaming",
-        "poltchageist"
-      ]
-    }
+    "notaLinha": "Lista de Ubers e AG do Showdown ([Gen 9] National Dex). Só a espécie ou forma escrita: pré-evoluções e outras formas podem (Dreepy, Mankey, Kyurem normal, Landorus Therian...). Lendários, Ultra Bestas e Paradoxos fora da lista podem."
   },
   "mega": {
-    "liberada": false
+    "liberada": true,
+    "apenasClassicas": true,
+    "habilidadeProibidaBloqueia": true,
+    "proibidas": [
+      "Gengar",
+      "Blastoise",
+      "Alakazam",
+      "Kangaskhan",
+      "Mewtwo",
+      "Blaziken",
+      "Salamence",
+      "Metagross",
+      "Lucario"
+    ]
   },
   "habilidades": {
     "proibidas": [
-      "Speed Boost",
-      "Battle Bond",
-      "Moxie",
-      "Unaware",
-      "Moody",
-      "Snow Cloak",
-      "Sand Veil",
-      "Tangled Feet",
-      "Shadow Tag",
       "Arena Trap",
-      "Magnet Pull",
-      "Huge Power",
-      "Pure Power",
-      "Simple",
-      "Gorilla Tactics",
-      "Adaptability",
-      "Serene Grace",
-      "Wonder Guard"
+      "Moody",
+      "Power Construct",
+      "Shadow Tag",
+      "Sand Veil",
+      "Snow Cloak"
     ]
   },
   "golpes": {
     "proibidos": {
-      "Stall": [
-        "Rest",
-        "Sleep Talk",
-        "Curse",
-        "Toxic",
-        "Leech Seed",
-        "Salt Cure",
-        "Perish Song",
-        "Recycle"
-      ],
-      "Sono e confusão": [
-        "Spore",
-        "Sleep Powder",
-        "Hypnosis",
-        "Sing",
-        "Grass Whistle",
-        "Lovely Kiss",
-        "Dark Void",
-        "Yawn",
-        "Dire Claw",
-        "Swagger",
-        "Flatter"
-      ],
       "Nocaute direto": [
         "Fissure",
         "Sheer Cold",
         "Horn Drill",
         "Guillotine"
       ],
-      "Esquiva e precisão": [
+      "Esquiva": [
         "Double Team",
-        "Minimize",
-        "Sand Attack",
-        "Smokescreen",
-        "Flash",
-        "Kinesis",
-        "Mud-Slap",
-        "Mirror Shot",
-        "Octazooka",
-        "Muddy Water",
-        "Night Daze",
-        "Leaf Tornado"
-      ],
-      "Prender": [
-        "Mean Look",
-        "Block",
-        "Spider Web",
-        "Jaw Lock",
-        "Anchor Shot",
-        "Spirit Shackle",
-        "Thousand Waves",
-        "Octolock",
-        "Fairy Lock",
-        "Wrap",
-        "Bind",
-        "Clamp",
-        "Whirlpool",
-        "Fire Spin",
-        "Sand Tomb",
-        "Infestation",
-        "Snap Trap",
-        "Thunder Cage",
-        "Magma Storm"
+        "Minimize"
       ],
       "Outros": [
+        "Assist",
         "Baton Pass",
-        "Shed Tail",
         "Last Respects",
-        "Destiny Bond",
-        "Revival Blessing",
-        "Shell Smash",
-        "Belly Drum",
-        "Fillet Away",
-        "Clangorous Soul",
-        "Simple Beam"
-      ],
-      "Dano fixo": [
-        "Dragon Rage",
-        "Sonic Boom"
+        "Shed Tail"
       ]
     }
   },
@@ -756,20 +468,16 @@
     "proibidos": [
       "Bright Powder",
       "Lax Incense",
-      "Quick Claw",
       "King's Rock",
+      "Quick Claw",
       "Razor Fang",
-      "Focus Band",
-      "Leppa Berry",
-      "Binding Band",
-      "Grip Claw"
+      "Rusted Shield",
+      "Ultranecrozium-Z"
     ],
-    "cristaisZ": false,
-    "nota": "Cristais Z e pedras Mega também (Mega desligada neste torneio)."
+    "cristaisZ": true,
+    "nota": "Rusted Shield proibido porque Zamazenta Coroado é Uber (o Zamazenta normal pode). Cristais Z liberados (1 Z-Move por partida). Pedras das Megas novas (Legends Z-A) proibidas: o Showdown ainda não tem."
   },
   "tera": {
-    "liberada": true,
-    "stellar": false,
-    "teraBlast": true
+    "liberada": false
   }
 }
