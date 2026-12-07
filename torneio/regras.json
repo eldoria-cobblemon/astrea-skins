@@ -8,8 +8,7 @@
     "6 contra 6",
     "Nível 100",
     "Megas liberadas (inclusive Z-A)",
-    "Z-Moves liberados",
-    "Sem Tera",
+    "Mega, Z-Move e Tera liberados",
     "Sem lendários, paradoxos e Ultra Beasts",
     "Base: Showdown (National Dex)"
   ],
@@ -49,12 +48,12 @@
       ]
     },
     {
-      "titulo": "Mega e Z-Move",
+      "titulo": "Mega, Z-Move e Tera",
       "auto": "mega",
       "itens": [
-        "**1 Mega e 1 Z-Move por partida.** Pode usar os dois na mesma partida, cada um em um Pokémon diferente (o jogo não deixa no mesmo).",
+        "**1 Mega, 1 Z-Move e 1 Tera por partida.** Pode usar os três na mesma partida, cada um em um Pokémon diferente.",
         "**Megas novas (Legends Z-A) liberadas** (regra da casa), menos as da lista \"Megas do Z-A proibidas\" abaixo, que ficam fortes demais.",
-        "**Sem Tera** (Terastal Clause, como no Showdown)."
+        "**Tera liberada** (regra da casa; no Showdown National Dex ela é proibida). Qualquer um dos 18 tipos, **Stellar não**. Na ficha, escolha o tipo Tera de cada Pokémon. **Sem Dynamax.**"
       ]
     },
     {
@@ -116,7 +115,7 @@
   ],
   "aceites": [
     "Li e aceito o regulamento.",
-    "Nível 100, sem Pokémon repetido, sem lendários/paradoxos/Ultra Beasts, Mega e Z-Move dentro das regras, sem Tera."
+    "Nível 100, sem Pokémon repetido, sem lendários/paradoxos/Ultra Beasts, Mega, Z-Move e Tera dentro das regras."
   ],
   "pokemon": {
     "gruposProibidos": [
@@ -314,6 +313,7 @@
     "nota": "Rusted Shield proibido porque Zamazenta Coroado é Uber (o Zamazenta normal pode). Cristais Z liberados (1 Z-Move por partida). Megas novas (Legends Z-A) liberadas, menos 14 pedras fortes demais (regra da casa): Starminite, Garchompite Z, Dragoninite, Floettite, Greninjite, Lucarionite Z, Absolite Z, Feraligite, Staraptite, Raichunite Y, Excadrite, Barbaracite, Delphoxite e Glimmoranite."
   },
   "tera": {
-    "liberada": false
+    "liberada": true,
+    "stellar": false
   }
 }
