@@ -7,7 +7,7 @@
     "Batalha simples",
     "6 contra 6",
     "Nível 100",
-    "Megas liberadas",
+    "Megas liberadas (inclusive Z-A)",
     "Z-Moves liberados",
     "Sem Tera",
     "Sem lendários, paradoxos e Ultra Beasts",
@@ -53,6 +53,7 @@
       "auto": "mega",
       "itens": [
         "**1 Mega por partida** e **1 Z-Move por partida** (pode usar os dois na mesma partida, em Pokémon diferentes).",
+        "**Megas novas (Legends Z-A) liberadas** (regra da casa), menos **Mega Starmie, Garchomp Z, Mega Dragonite, Mega Floette, Mega Greninja, Lucario Z, Absol Z e Mega Feraligatr**, que ficam fortes demais.",
         "**Sem Tera** (Terastal Clause) e sem Dynamax."
       ]
     },
@@ -225,7 +226,7 @@
   },
   "mega": {
     "liberada": true,
-    "apenasClassicas": true,
+    "apenasClassicas": false,
     "habilidadeProibidaBloqueia": true,
     "proibidas": [
       "Gengar",
@@ -277,10 +278,18 @@
       "Quick Claw",
       "Razor Fang",
       "Rusted Shield",
-      "Ultranecrozium-Z"
+      "Ultranecrozium-Z",
+      "Starminite",
+      "Garchompite Z",
+      "Dragoninite",
+      "Floettite",
+      "Greninjite",
+      "Lucarionite Z",
+      "Absolite Z",
+      "Feraligite"
     ],
     "cristaisZ": true,
-    "nota": "Rusted Shield proibido porque Zamazenta Coroado é Uber (o Zamazenta normal pode). Cristais Z liberados (1 Z-Move por partida). Pedras das Megas novas (Legends Z-A) proibidas: o Showdown ainda não tem."
+    "nota": "Rusted Shield proibido porque Zamazenta Coroado é Uber (o Zamazenta normal pode). Cristais Z liberados (1 Z-Move por partida). Megas novas (Legends Z-A) liberadas, menos 8 pedras fortes demais (regra da casa): Starminite, Garchompite Z, Dragoninite, Floettite, Greninjite, Lucarionite Z, Absolite Z e Feraligite."
   },
   "tera": {
     "liberada": false
