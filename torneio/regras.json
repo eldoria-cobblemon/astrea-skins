@@ -1,7 +1,7 @@
 {
   "id": "campeonato-mega-natdex-2026-12",
   "nome": "Campeonato Mega Singles",
-  "subtitulo": "Sábado, 12/12 às 19h · Regras oficiais do Showdown ([Gen 9] National Dex)",
+  "subtitulo": "Sábado, 12/12 às 19h · Regras do Showdown ([Gen 9] National Dex) + regras da casa",
   "resumo": [
     "12/12 às 19h",
     "Batalha simples",
@@ -10,7 +10,8 @@
     "Megas liberadas",
     "Z-Moves liberados",
     "Sem Tera",
-    "Regras do Showdown (National Dex)"
+    "Sem lendários, paradoxos e Ultra Beasts",
+    "Base: Showdown (National Dex)"
   ],
   "nivel": 100,
   "inscricoes": {
@@ -114,60 +115,19 @@
   ],
   "aceites": [
     "Li e aceito o regulamento.",
-    "Nível 100, sem Pokémon repetido, Mega e Z-Move dentro das regras."
+    "Nível 100, sem Pokémon repetido, sem lendários/paradoxos/Ultra Beasts, Mega e Z-Move dentro das regras."
   ],
   "pokemon": {
-    "gruposProibidos": [],
+    "gruposProibidos": [
+      "lendario",
+      "paradoxo",
+      "ultra_besta"
+    ],
     "proibidos": [
-      {
-        "nome": "Mewtwo",
-        "so": true,
-        "texto": "Mewtwo"
-      },
       {
         "nome": "Sneasler",
         "so": true,
         "texto": "Sneasler"
-      },
-      {
-        "nome": "Lugia",
-        "so": true,
-        "texto": "Lugia"
-      },
-      {
-        "nome": "Ho-Oh",
-        "so": true,
-        "texto": "Ho-Oh"
-      },
-      {
-        "nome": "Kyogre",
-        "so": true,
-        "texto": "Kyogre"
-      },
-      {
-        "nome": "Groudon",
-        "so": true,
-        "texto": "Groudon"
-      },
-      {
-        "nome": "Rayquaza",
-        "so": true,
-        "texto": "Rayquaza"
-      },
-      {
-        "nome": "Dialga",
-        "so": true,
-        "texto": "Dialga"
-      },
-      {
-        "nome": "Palkia",
-        "so": true,
-        "texto": "Palkia"
-      },
-      {
-        "nome": "Giratina",
-        "so": true,
-        "texto": "Giratina"
       },
       {
         "nome": "Darkrai",
@@ -180,44 +140,9 @@
         "texto": "Arceus"
       },
       {
-        "nome": "Reshiram",
-        "so": true,
-        "texto": "Reshiram"
-      },
-      {
-        "nome": "Zekrom",
-        "so": true,
-        "texto": "Zekrom"
-      },
-      {
         "nome": "Genesect",
         "so": true,
         "texto": "Genesect"
-      },
-      {
-        "nome": "Yveltal",
-        "so": true,
-        "texto": "Yveltal"
-      },
-      {
-        "nome": "Xerneas",
-        "so": true,
-        "texto": "Xerneas"
-      },
-      {
-        "nome": "Solgaleo",
-        "so": true,
-        "texto": "Solgaleo"
-      },
-      {
-        "nome": "Lunala",
-        "so": true,
-        "texto": "Lunala"
-      },
-      {
-        "nome": "Pheromosa",
-        "so": true,
-        "texto": "Pheromosa"
       },
       {
         "nome": "Magearna",
@@ -230,11 +155,6 @@
         "texto": "Marshadow"
       },
       {
-        "nome": "Naganadel",
-        "so": true,
-        "texto": "Naganadel"
-      },
-      {
         "nome": "Dracovish",
         "so": true,
         "texto": "Dracovish"
@@ -243,21 +163,6 @@
         "nome": "Dragapult",
         "so": true,
         "texto": "Dragapult"
-      },
-      {
-        "nome": "Zacian",
-        "so": true,
-        "texto": "Zacian"
-      },
-      {
-        "nome": "Eternatus",
-        "so": true,
-        "texto": "Eternatus"
-      },
-      {
-        "nome": "Spectrier",
-        "so": true,
-        "texto": "Spectrier"
       },
       {
         "nome": "Espathra",
@@ -275,54 +180,9 @@
         "texto": "Baxcalibur"
       },
       {
-        "nome": "Flutter Mane",
-        "so": true,
-        "texto": "Flutter Mane"
-      },
-      {
-        "nome": "Roaring Moon",
-        "so": true,
-        "texto": "Roaring Moon"
-      },
-      {
-        "nome": "Iron Bundle",
-        "so": true,
-        "texto": "Iron Bundle"
-      },
-      {
-        "nome": "Chien-Pao",
-        "so": true,
-        "texto": "Chien-Pao"
-      },
-      {
-        "nome": "Chi-Yu",
-        "so": true,
-        "texto": "Chi-Yu"
-      },
-      {
         "nome": "Annihilape",
         "so": true,
         "texto": "Annihilape"
-      },
-      {
-        "nome": "Walking Wake",
-        "so": true,
-        "texto": "Walking Wake"
-      },
-      {
-        "nome": "Gouging Fire",
-        "so": true,
-        "texto": "Gouging Fire"
-      },
-      {
-        "nome": "Koraidon",
-        "so": true,
-        "texto": "Koraidon"
-      },
-      {
-        "nome": "Miraidon",
-        "so": true,
-        "texto": "Miraidon"
       },
       {
         "nome": "Ursaluna",
@@ -353,70 +213,15 @@
         "nome": "Darmanitan",
         "forma": "Galar",
         "texto": "Darmanitan de Galar"
-      },
-      {
-        "nome": "Landorus",
-        "forma": "Normal",
-        "texto": "Landorus Encarnado (o Therian pode)"
-      },
-      {
-        "nome": "Kyurem",
-        "forma": "Black",
-        "texto": "Kyurem Negro"
-      },
-      {
-        "nome": "Kyurem",
-        "forma": "White",
-        "texto": "Kyurem Branco"
-      },
-      {
-        "nome": "Zygarde",
-        "forma": "Normal",
-        "texto": "Zygarde 50%"
-      },
-      {
-        "nome": "Zygarde",
-        "forma": "50%-C",
-        "texto": "Zygarde 50% (Power Construct)"
-      },
-      {
-        "nome": "Necrozma",
-        "forma": "Dusk-Mane",
-        "texto": "Necrozma Juba Crepuscular"
-      },
-      {
-        "nome": "Necrozma",
-        "forma": "Dawn-Wings",
-        "texto": "Necrozma Asas da Alvorada"
-      },
-      {
-        "nome": "Urshifu",
-        "forma": "Normal",
-        "texto": "Urshifu Golpe Único (o Golpe Fluido pode)"
-      },
-      {
-        "nome": "Calyrex",
-        "forma": "Ice",
-        "texto": "Calyrex Cavaleiro de Gelo"
-      },
-      {
-        "nome": "Calyrex",
-        "forma": "Shadow",
-        "texto": "Calyrex Cavaleiro Sombrio"
-      },
-      {
-        "nome": "Ogerpon",
-        "forma": "Hearthflame",
-        "texto": "Ogerpon Fornalha"
-      },
-      {
-        "nome": "Ogerpon",
-        "forma": "Hearthflame-Tera",
-        "texto": "Ogerpon Fornalha (Tera)"
       }
     ],
     "liberados": [],
-    "notaLinha": "Lista de Ubers e AG do Showdown ([Gen 9] National Dex). Só a espécie ou forma escrita: pré-evoluções e outras formas podem (Dreepy, Mankey, Kyurem normal, Landorus Therian...). Lendários, Ultra Bestas e Paradoxos fora da lista podem."
+    "notaLinha": "Lista de Ubers e AG do Showdown ([Gen 9] National Dex). Só a espécie ou forma escrita: pré-evoluções e outras formas podem (Dreepy, Mankey, Kyurem normal, Landorus Therian...). Lendários, Ultra Bestas e Paradoxos fora da lista podem.",
+    "notaGrupos": {
+      "lendario": "Todos, de qualquer forma (regra da casa).",
+      "paradoxo": "Todos (regra da casa).",
+      "ultra_besta": "Todas (regra da casa)."
+    }
   },
   "mega": {
     "liberada": true,
