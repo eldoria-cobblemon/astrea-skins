@@ -53,7 +53,7 @@
       "auto": "mega",
       "itens": [
         "**1 Mega por partida** e **1 Z-Move por partida** (pode usar os dois na mesma partida, em Pokémon diferentes).",
-        "**Megas novas (Legends Z-A) liberadas** (regra da casa), menos **Mega Starmie, Garchomp Z, Mega Dragonite, Mega Floette, Mega Greninja, Lucario Z, Absol Z, Mega Feraligatr e Mega Staraptor**, que ficam fortes demais.",
+        "**Megas novas (Legends Z-A) liberadas** (regra da casa), menos **Mega Starmie, Garchomp Z, Mega Dragonite, Mega Floette, Mega Greninja, Lucario Z, Absol Z, Mega Feraligatr, Mega Staraptor, Mega Raichu Y, Mega Excadrill, Mega Barbaracle, Mega Delphox e Mega Glimmora**, que ficam fortes demais.",
         "**Sem Tera** (Terastal Clause) e sem Dynamax."
       ]
     },
@@ -287,10 +287,15 @@
       "Lucarionite Z",
       "Absolite Z",
       "Feraligite",
-      "Staraptite"
+      "Staraptite",
+      "Raichunite Y",
+      "Excadrite",
+      "Barbaracite",
+      "Delphoxite",
+      "Glimmoranite"
     ],
     "cristaisZ": true,
-    "nota": "Rusted Shield proibido porque Zamazenta Coroado é Uber (o Zamazenta normal pode). Cristais Z liberados (1 Z-Move por partida). Megas novas (Legends Z-A) liberadas, menos 9 pedras fortes demais (regra da casa): Starminite, Garchompite Z, Dragoninite, Floettite, Greninjite, Lucarionite Z, Absolite Z, Feraligite e Staraptite."
+    "nota": "Rusted Shield proibido porque Zamazenta Coroado é Uber (o Zamazenta normal pode). Cristais Z liberados (1 Z-Move por partida). Megas novas (Legends Z-A) liberadas, menos 14 pedras fortes demais (regra da casa): Starminite, Garchompite Z, Dragoninite, Floettite, Greninjite, Lucarionite Z, Absolite Z, Feraligite, Staraptite, Raichunite Y, Excadrite, Barbaracite, Delphoxite e Glimmoranite."
   },
   "tera": {
     "liberada": false
