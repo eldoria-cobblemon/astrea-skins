@@ -53,7 +53,7 @@
       "auto": "mega",
       "itens": [
         "**1 Mega por partida** e **1 Z-Move por partida** (pode usar os dois na mesma partida, em Pokémon diferentes).",
-        "**Megas novas (Legends Z-A) liberadas** (regra da casa), menos **Mega Starmie, Garchomp Z, Mega Dragonite, Mega Floette, Mega Greninja, Lucario Z, Absol Z, Mega Feraligatr, Mega Staraptor, Mega Raichu Y, Mega Excadrill, Mega Barbaracle, Mega Delphox e Mega Glimmora**, que ficam fortes demais.",
+        "**Megas novas (Legends Z-A) liberadas** (regra da casa), menos as da lista \"Megas do Z-A proibidas\" abaixo, que ficam fortes demais.",
         "**Sem Tera** (Terastal Clause) e sem Dynamax."
       ]
     },
@@ -217,7 +217,7 @@
       }
     ],
     "liberados": [],
-    "notaLinha": "Lista de Ubers e AG do Showdown ([Gen 9] National Dex). Só a espécie ou forma escrita: pré-evoluções e outras formas podem (Dreepy, Mankey, Kyurem normal, Landorus Therian...). Lendários, Ultra Bestas e Paradoxos fora da lista podem.",
+    "notaLinha": "Lendários, Paradoxos e Ultra Bestas estão todos proibidos (regra da casa). Os outros são a lista de Ubers e AG do Showdown ([Gen 9] National Dex): só a espécie ou forma escrita, pré-evoluções e outras formas podem (Dreepy, Mankey, Deoxys Defesa, Shaymin normal...).",
     "notaGrupos": {
       "lendario": "Todos, de qualquer forma (regra da casa).",
       "paradoxo": "Todos (regra da casa).",
@@ -238,6 +238,22 @@
       "Salamence",
       "Metagross",
       "Lucario"
+    ],
+    "proibidasZA": [
+      "Starmie",
+      "Garchomp Z",
+      "Dragonite",
+      "Floette",
+      "Greninja",
+      "Lucario Z",
+      "Absol Z",
+      "Feraligatr",
+      "Staraptor",
+      "Raichu Y",
+      "Excadrill",
+      "Barbaracle",
+      "Delphox",
+      "Glimmora"
     ]
   },
   "habilidades": {

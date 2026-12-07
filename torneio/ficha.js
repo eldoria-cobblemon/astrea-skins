@@ -202,7 +202,7 @@ function desenharRegulamento() {
         if (M.habilidadeProibidaBloqueia !== false) itens.push('Mega com habilidade proibida também é proibida.');
       }
       return `<ul>${itens.map((t) => `<li>${negrito(t)}</li>`).join('')}</ul>
-        ${M.liberada !== false && (M.proibidas || []).length ? `<div class="tabela"><div class="linha-t"><span>Megas proibidas</span>${tags(M.proibidas)}</div></div>` : ''}`;
+        ${M.liberada !== false && ((M.proibidas || []).length || (M.proibidasZA || []).length) ? `<div class="tabela">${(M.proibidas || []).length ? `<div class="linha-t"><span>Megas proibidas</span>${tags(M.proibidas)}</div>` : ''}${(M.proibidasZA || []).length ? `<div class="linha-t"><span>Megas do Z-A proibidas</span>${tags(M.proibidasZA)}</div>` : ''}</div>` : ''}`;
     },
     tera(sec) {
       const T = R.tera || {};
