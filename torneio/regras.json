@@ -8,8 +8,7 @@
     "6 contra 6",
     "Nível 100",
     "Megas liberadas (inclusive Z-A)",
-    "Z-Moves liberados",
-    "Sem Tera",
+    "Sem Z-Move, Tera e Dynamax",
     "Sem lendários, paradoxos e Ultra Beasts",
     "Base: Showdown (National Dex)"
   ],
@@ -49,12 +48,12 @@
       ]
     },
     {
-      "titulo": "Mega e Z-Move",
+      "titulo": "Mega",
       "auto": "mega",
       "itens": [
-        "**1 Mega por partida** e **1 Z-Move por partida** (pode usar os dois na mesma partida, em Pokémon diferentes).",
+        "**Só a Mega Evolução é liberada:** 1 Mega por partida.",
         "**Megas novas (Legends Z-A) liberadas** (regra da casa), menos as da lista \"Megas do Z-A proibidas\" abaixo, que ficam fortes demais.",
-        "**Sem Tera** (Terastal Clause) e sem Dynamax."
+        "**Sem Z-Move, sem Tera e sem Dynamax** (regra da casa). Cristal Z não pode ser usado nem como item."
       ]
     },
     {
@@ -116,7 +115,7 @@
   ],
   "aceites": [
     "Li e aceito o regulamento.",
-    "Nível 100, sem Pokémon repetido, sem lendários/paradoxos/Ultra Beasts, Mega e Z-Move dentro das regras."
+    "Nível 100, sem Pokémon repetido, sem lendários/paradoxos/Ultra Beasts, só Mega (sem Z-Move, Tera e Dynamax)."
   ],
   "pokemon": {
     "gruposProibidos": [
@@ -294,7 +293,6 @@
       "Quick Claw",
       "Razor Fang",
       "Rusted Shield",
-      "Ultranecrozium-Z",
       "Starminite",
       "Garchompite Z",
       "Dragoninite",
@@ -310,8 +308,8 @@
       "Delphoxite",
       "Glimmoranite"
     ],
-    "cristaisZ": true,
-    "nota": "Rusted Shield proibido porque Zamazenta Coroado é Uber (o Zamazenta normal pode). Cristais Z liberados (1 Z-Move por partida). Megas novas (Legends Z-A) liberadas, menos 14 pedras fortes demais (regra da casa): Starminite, Garchompite Z, Dragoninite, Floettite, Greninjite, Lucarionite Z, Absolite Z, Feraligite, Staraptite, Raichunite Y, Excadrite, Barbaracite, Delphoxite e Glimmoranite."
+    "cristaisZ": false,
+    "nota": "Rusted Shield proibido porque Zamazenta Coroado é Uber (o Zamazenta normal pode). Cristais Z proibidos (sem Z-Move neste torneio). Megas novas (Legends Z-A) liberadas, menos 14 pedras fortes demais (regra da casa): Starminite, Garchompite Z, Dragoninite, Floettite, Greninjite, Lucarionite Z, Absolite Z, Feraligite, Staraptite, Raichunite Y, Excadrite, Barbaracite, Delphoxite e Glimmoranite."
   },
   "tera": {
     "liberada": false
