@@ -242,7 +242,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 const CATS = [
   { id: "loja", nome: "Loja de Skins", cor: "--c-loja", sub: "Compradas com Éter no Mercado. A vitrine troca todo dia às 21h, então fique de olho na sua favorita. Cada skin tem a versão normal, a shiny e a prismática, cada uma com seu preço." },
   { id: "armadura", nome: "Armaduras", cor: "--c-armadura", sub: "Skins de armadura pro /armario: trocam o visual do que você está vestindo." },
-  { id: "arma", nome: "Armas", cor: "--c-arma", sub: "Skins de arma valem pra toda arma da mesma classe: compre uma vez e use em todas. Cada uma diz em quais armas aparece e pra quais Almas serve." },
+  { id: "arma", nome: "Armas", cor: "--c-arma", sub: "Skins de arma valem pra toda arma da mesma classe: compre uma vez e use em todas. Cada uma diz em quais armas aparece." },
   { id: "asa", nome: "Asas", cor: "--c-asa", sub: "Asas 3D animadas pro slot Costas do /armario." },
   { id: "cosmetico", nome: "Cosméticos", cor: "--c-cosmetico", sub: "Chapéus, coroas, auréolas, símbolos e asinhas de borboleta pro /armario." },
   { id: "pesca", nome: "Pescaria", cor: "--c-pesca", sub: "Pokémon que só aparecem com skin na vara. Cada um tem seu spot de pesca." },
@@ -315,9 +315,9 @@ function ordenar(lista) {
   return l;
 }
 
-// skin de arma: em quais armas aparece e pra quais Almas (tools/site_skins/armas_serve_site.py)
+// skin de arma: em quais armas aparece (tools/site_skins/armas_serve_site.py)
 function serve(x) {
-  return x.serve ? `<div class="serve"><span>Serve em: <b>${esc(x.serve.armas)}</b></span><span class="cam">Almas: <b>${esc(x.serve.caminhos)}</b></span></div>` : "";
+  return x.serve ? `<div class="serve"><span>Serve em: <b>${esc(x.serve.armas)}</b></span></div>` : "";
 }
 
 function card(x) {
