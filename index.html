@@ -477,7 +477,18 @@ async function montar(m, texs, emi) {
     novo.add(new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: mapa, transparent: true, alphaTest: 0.04, side: THREE.DoubleSide })));
     if (emi) {
       const em = await textura(emi);
+      // A CAMADA ACESA SÓ CLAREIA, NUNCA ESCURECE. No jogo o brilho não apaga o corpo: quando o quadro do brilho está
+      // escuro, o que aparece é o corpo. Aqui ele estava sendo misturado por transparência e os quadros são opacos
+      // (alpha 255), então o pixel escuro do brilho TROCAVA o pixel do corpo; com 16 quadros a 8 por segundo virava
+      // um pisca-pisca entre a cor certa e um borrão escuro - gritante na boca e nos dentes do Dracovish, que é onde
+      // o âmbar pulsa. Agora a mistura é "fica o mais claro dos dois" (MaxEquation): brilho claro continua aparecendo
+      // exatamente como antes, brilho escuro some e o corpo fica. Não escolhi somar porque somar estoura os pixels
+      // que já são claros nos dois - as pontas douradas do Toxapex do Cais, por exemplo, viravam branco.
+      // O premultiplyAlpha é para o brilho de meia-transparência (Snorlax Natal) continuar fraco: o Max ignora o
+      // alpha na hora de misturar, então o alpha precisa já estar embutido na cor quando a textura sobe pra placa.
+      em.premultiplyAlpha = true;
       const mesh = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: em, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+        blending: THREE.CustomBlending, blendEquation: THREE.MaxEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor,
         polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }));
       mesh.renderOrder = 1; novo.add(mesh);
     }
