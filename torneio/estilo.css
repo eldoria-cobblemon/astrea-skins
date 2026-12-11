@@ -5,13 +5,13 @@
   --eter: #7fe7f2; --lenda: #ffc446; --visao: #ce6efa; --pressagio: #60b0ff;
   --ok: #6fe39a; --erro: #ff5f7a; --aviso: #ffc446;
   --ouro: #ffc446; --prata: #d7dcef; --bronze: #e39a5c;
-  --f-pixel: "Pixelify Sans", "Courier New", monospace;
+  --f-pixel: "Rubik", "Segoe UI", system-ui, sans-serif;
   --f-texto: "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 body {
-  margin: 0; background: var(--noite); color: var(--texto); font-family: var(--f-texto); font-size: 16px; line-height: 1.5;
+  margin: 0; background: var(--noite); color: var(--texto); font-family: var(--f-texto); font-size: 16px; line-height: 1.5; font-variant-numeric: lining-nums;
   background-image:
     radial-gradient(1px 1px at 12% 18%, #ffffff55 50%, transparent 51%), radial-gradient(1px 1px at 72% 9%, #ffffff44 50%, transparent 51%),
     radial-gradient(1px 1px at 38% 64%, #ffffff33 50%, transparent 51%), radial-gradient(1px 1px at 88% 52%, #ffffff44 50%, transparent 51%),
