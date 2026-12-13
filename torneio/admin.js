@@ -4,7 +4,9 @@ import { API, carregar, esc, miniTime, toast, copiar, spriteHtml, tipoCor } from
 import { criarChave, marcar, desenharChave, nomeRodada, teveResultado, podio } from './chave.js';
 
 const $ = (s, el = document) => el.querySelector(s);
-const CHAVE = 'astrea-torneio:painel';
+// Painel dos Torneios da Comunidade (staffs): mesmo painel, outro servidor/senhas. Liga com <meta name="astrea-modo" content="comunidade">.
+const COMUNIDADE = document.querySelector('meta[name="astrea-modo"]')?.content === 'comunidade';
+const CHAVE = COMUNIDADE ? 'astrea-torneio:painel-comunidade' : 'astrea-torneio:painel';
 let ctx;
 let senha = '';
 let nome = '';
@@ -27,7 +29,7 @@ async function api(caminho, opts = {}) {
 // ---------------------------------------------------------------- login
 function telaEntrar(erro = '') {
   $('#app').innerHTML = `<section class="bloco" style="--c:var(--visao);max-width:440px;margin:40px auto;width:100%">
-    <h2>Painel da staff</h2><p class="nota">Só pra Yure e Angela.</p>
+    <h2>${COMUNIDADE ? 'Painel dos Torneios da Comunidade' : 'Painel da staff'}</h2><p class="nota">${COMUNIDADE ? 'Só pra staff que organiza os torneios da comunidade.' : 'Só pra Yure e Angela.'}</p>
     <form id="f-entrar" style="display:grid;gap:12px">
       <div class="campo"><label class="rot" for="senha">Senha</label><input class="entrada" id="senha" type="password" autocomplete="current-password" required></div>
       ${erro ? `<p class="problemas" style="padding-left:14px">${esc(erro)}</p>` : ''}
@@ -71,7 +73,7 @@ function desenhar() {
   const outroTorneio = dados.torneio !== ctx.regras.id;
   $('#app').innerHTML = `
     <header class="topo" style="padding:20px 24px">
-      <div><div class="eyebrow">Painel da staff · olá, ${esc(nome)}</div><h1 style="font-size:clamp(28px,4vw,44px)">${esc(outroTorneio ? dados.torneio : ctx.regras.nome)}</h1>
+      <div><div class="eyebrow">${COMUNIDADE ? 'Torneios da Comunidade' : 'Painel da staff'} · olá, ${esc(nome)}</div><h1 style="font-size:clamp(28px,4vw,44px)">${esc(outroTorneio ? dados.torneio : ctx.regras.nome)}</h1>
         <div class="chips"><span class="chip">${lista.length} inscrições</span><span class="chip" style="color:var(--aviso)">${conta('pendente')} pendentes</span>
         <span class="chip" style="color:var(--ok)">${conta('aprovada')} aprovadas</span><span class="chip" style="color:var(--erro)">${conta('recusada')} recusadas</span></div></div>
       <div class="estado" style="gap:8px">
@@ -85,7 +87,7 @@ function desenhar() {
     <nav class="abas" role="tablist">
       <button class="aba" data-aba="inscricoes" aria-selected="${aba === 'inscricoes'}" style="--c:var(--eter)">Inscrições</button>
       <button class="aba" data-aba="chave" aria-selected="${aba === 'chave'}" style="--c:var(--lenda)">Chave</button>
-      <button class="aba" data-aba="gerador" aria-selected="${aba === 'gerador'}" style="--c:var(--ok)">Gerador (Juiz)</button>
+      ${COMUNIDADE ? '' : `<button class="aba" data-aba="gerador" aria-selected="${aba === 'gerador'}" style="--c:var(--ok)">Gerador (Juiz)</button>`}
       <button class="aba" data-aba="partida" aria-selected="${aba === 'partida'}" style="--c:var(--visao)">Conferir partida</button>
       <button class="aba" data-aba="historico" aria-selected="${aba === 'historico'}" style="--c:var(--pressagio)">Histórico</button>
     </nav>

@@ -170,9 +170,9 @@ function opcoesGolpe(slotI) {
 function desenharTopo(total) {
   const R = ctx.regras;
   const aberta = inscricoesAbertas(R);
-  document.title = `${R.nome} · Torneios de Astrea`;
+  document.title = `${R.nome} · ${R.marca || 'Torneios de Astrea'}`;
   $('#topo').innerHTML = `<div>
-      <div class="eyebrow">Servidor Astrea · Cobblemon</div>
+      <div class="eyebrow">${esc(R.selo || 'Servidor Astrea · Cobblemon')}</div>
       <h1>${esc(R.nome)}</h1>
       <p class="sub">${esc(R.subtitulo || '')}</p>
       <div class="chips">${(R.resumo || []).map((c) => `<span class="chip">${esc(c)}</span>`).join('')}</div>
