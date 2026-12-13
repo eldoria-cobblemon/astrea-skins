@@ -52,23 +52,24 @@
     },
     {
       "titulo": "Mega, Tera, Z-Move e Dynamax",
-      "auto": "mega",
       "itens": [
-        "**Sem Mega, Tera, Z-Move e Dynamax.** Mega Stones e Cristais Z ficam proibidos na ficha."
+        "**Sem Mega, Tera, Z-Move e Dynamax.**"
       ]
     },
     {
       "titulo": "Pokémon permitidos",
       "itens": [
-        "**Só Pokémon da Pokédex de Kanto (#001 ao #143).** A ficha só mostra esses.",
+        "**Só Pokémon da Pokédex de Kanto (#001 ao #143).**",
         "**Evoluções de outras gerações não valem** (ex.: Crobat, Scizor, Magnezone, Sylveon).",
         "**Formas regionais não valem** (Alola, Galar, Hisui, Paldea). Só a forma normal de Kanto.",
-        "**Tipo Fada liberado** (Clefable, Wigglytuff e Mr. Mime são Fada, como hoje)."
+        "**Tipo Fada liberado.**"
       ]
     },
     {
       "titulo": "Pokémon proibidos",
-      "auto": "pokemon"
+      "itens": [
+        "**Articuno, Zapdos, Moltres, Mewtwo e Mew.**"
+      ]
     },
     {
       "titulo": "Habilidades proibidas",
@@ -135,10 +136,7 @@
     "Nível 100, 6 Pokémon de Kanto sem repetir, sem Mega, Tera, Z-Move e Dynamax. Sei que o time da ficha vale o campeonato inteiro."
   ],
   "pokemon": {
-    "gruposProibidos": [
-      "lendario",
-      "mitico"
-    ],
+    "gruposProibidos": [],
     "proibidos": [
       {
         "nome": "Articuno",
@@ -314,11 +312,6 @@
         "snorlax"
       ],
       "motivo": "Fora da Pokédex de Kanto (#001 ao #143, só a forma normal)"
-    },
-    "notaLinha": "Só a Pokédex de Kanto vale (#001 ao #143, forma normal). Fora isso, estes são proibidos:",
-    "notaGrupos": {
-      "lendario": "Todos.",
-      "mitico": "Todos."
     }
   },
   "mega": {
@@ -389,7 +382,7 @@
       "Grip Claw"
     ],
     "cristaisZ": false,
-    "nota": "Também proibidos: Lax Incense (não existe no Cobblemon), todos os Cristais Z e todas as Mega Stones (sem Z-Move e sem Mega neste torneio)."
+    "nota": "Também proibidos: todos os Cristais Z e todas as Mega Stones."
   },
   "tera": {
     "liberada": false
