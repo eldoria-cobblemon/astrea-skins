@@ -41,7 +41,7 @@
     {
       "titulo": "Formato",
       "itens": [
-        "**Batalha dupla (Doubles), nível 50**, no estilo do VGC oficial, com base na **Regulation H**: sem lendários, míticos, paradoxos e Ultra Beasts.",
+        "**Batalha dupla (Doubles), nível 50**, no estilo do VGC oficial, com base na **Regulation H**.",
         "**Leva 6, joga com 4.** A ficha tem 6 Pokémon e fica aberta pros dois jogadores (open team sheet).",
         "**Antes de cada partida:** a staff mostra as duas fichas. Cada um tem **90 s** pra escolher 4 e deixar **só esses 4 na party** (os outros no PC). **Os 2 primeiros da party entram primeiro.**",
         "**Sem Pokémon repetido** (Species Clause) e **sem item repetido** (Item Clause, como no VGC).",
@@ -53,7 +53,7 @@
       "titulo": "Mega",
       "auto": "mega",
       "itens": [
-        "**1 Mega por partida.** Megas novas (Legends Z-A) liberadas, menos **Starmie** e **Floette**.",
+        "**1 Mega por partida.** Megas novas (Legends Z-A) liberadas, menos as da lista abaixo.",
         "**Sem Tera e sem Z-Move.**"
       ]
     },
@@ -130,7 +130,7 @@
       }
     ],
     "liberados": [],
-    "notaLinha": "Lendários, míticos, paradoxos e Ultra Beasts estão todos proibidos, como na Regulation H. Também é proibida a Ursaluna Lua de Sangue (regra da casa). O resto está liberado.",
+    "notaLinha": "Fora da lista abaixo, todos estão liberados.",
     "notaGrupos": {
       "lendario": "Todos, de qualquer forma.",
       "mitico": "Todos.",
@@ -145,10 +145,6 @@
     "proibidas": [
       "Kangaskhan",
       "Salamence",
-      "Gengar",
-      "Mewtwo"
-    ],
-    "proibidasZA": [
       "Starmie",
       "Floette"
     ]
@@ -157,7 +153,6 @@
     "proibidas": [
       "Arena Trap",
       "Moody",
-      "Power Construct",
       "Shadow Tag",
       "Sand Veil",
       "Snow Cloak"
@@ -190,12 +185,10 @@
       "Bright Powder",
       "King's Rock",
       "Quick Claw",
-      "Razor Fang",
-      "Starminite",
-      "Floettite"
+      "Razor Fang"
     ],
     "cristaisZ": false,
-    "nota": "Sem cristais Z (Z-Move desligado). Megas novas (Legends Z-A) liberadas, menos Starminite e Floettite."
+    "nota": "Cristais Z também são proibidos (Z-Move desligado)."
   },
   "tera": {
     "liberada": false
