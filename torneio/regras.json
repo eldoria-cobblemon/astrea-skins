@@ -1,60 +1,60 @@
 {
-  "id": "campeonato-mega-natdex-2026-12",
-  "nome": "Campeonato Mega Singles",
-  "subtitulo": "Sábado, 12/12 às 19h · Regras do Showdown ([Gen 9] National Dex) + regras da casa",
+  "id": "campeonato-doubles-vgc-2026-12",
+  "nome": "Campeonato Doubles VGC",
+  "subtitulo": "Sábado, 19/12 às 19h · Batalha dupla no estilo VGC (Regulation H) + Megas + regras da casa",
   "resumo": [
-    "12/12 às 19h",
-    "Batalha simples",
-    "6 contra 6",
-    "Nível 100",
-    "Megas liberadas (inclusive Z-A)",
-    "Z-Moves liberados",
-    "Sem Tera",
-    "Sem lendários, paradoxos e Ultra Beasts",
-    "Base: Showdown (National Dex)"
+    "19/12 às 19h",
+    "Batalha dupla (2 contra 2)",
+    "Leva 6, joga com 4",
+    "Nível 50",
+    "Megas liberadas (1 por partida)",
+    "Sem Tera e sem Z-Move",
+    "Sem lendários, míticos, paradoxos e Ultra Beasts",
+    "Sem Pokémon e sem item repetido",
+    "Base: VGC Regulation H"
   ],
-  "nivel": 100,
+  "nivel": 50,
   "inscricoes": {
     "abertas": true,
     "avisoFechada": "As inscrições deste torneio estão fechadas. Fique de olho no Discord pro próximo!",
-    "fechaEm": "2026-12-12T17:00:00-03:00"
+    "fechaEm": "2026-12-19T17:00:00-03:00"
   },
   "premios": [
     {
       "lugar": "1º lugar",
-      "valor": "300 mil CobbleDollars + Lucky Block Celeste",
+      "valor": "R$ 200,00",
       "cor": "ouro"
     },
     {
       "lugar": "2º lugar",
-      "valor": "150 mil CobbleDollars + Lucky Block Branco",
+      "valor": "R$ 150,00",
       "cor": "prata"
     },
     {
       "lugar": "3º lugar",
-      "valor": "80 mil CobbleDollars + Lucky Block Branco",
+      "valor": "R$ 100,00",
       "cor": "bronze"
     }
   ],
-  "premiosNota": "Prêmios pagos pela staff no jogo depois da final.",
+  "premiosNota": "Quem jogar pelo menos uma partida: 1 Lucky Block Branco.",
   "regulamento": [
     {
       "titulo": "Formato",
       "itens": [
-        "**Batalha simples, 6 contra 6, nível 100.** Regras oficiais do Pokémon Showdown, formato **[Gen 9] National Dex**.",
-        "**Sem team preview** (regra da casa, diferente do Showdown): ninguém mostra o time antes. O 1º da party entra primeiro e os 6 jogam.",
-        "**Sem Pokémon repetido** (Species Clause). **Item pode repetir** (como no Showdown).",
-        "**Time travado:** o time da ficha vale o campeonato inteiro.",
+        "**Batalha dupla (Doubles), nível 50**, no estilo do VGC oficial, com base na **Regulation H**: sem lendários, míticos, paradoxos e Ultra Beasts.",
+        "**Leva 6, joga com 4.** A ficha tem 6 Pokémon e fica aberta pros dois jogadores (open team sheet).",
+        "**Antes de cada partida:** a staff mostra as duas fichas. Cada um tem **90 s** pra escolher 4 e deixar **só esses 4 na party** (os outros no PC). **Os 2 primeiros da party entram primeiro.**",
+        "**Sem Pokémon repetido** (Species Clause) e **sem item repetido** (Item Clause, como no VGC).",
+        "**Time travado:** os 6 da ficha valem o campeonato inteiro. Entre uma partida e outra pode trocar quais 4 jogam, mas não pode mudar golpes, item, habilidade nem natureza.",
         "Partida única em todas as fases. **Só a final é melhor de 3.** Tem disputa de 3º lugar."
       ]
     },
     {
-      "titulo": "Mega e Z-Move",
+      "titulo": "Mega",
       "auto": "mega",
       "itens": [
-        "**1 Mega e 1 Z-Move por partida.** Pode usar os dois na mesma partida, cada um em um Pokémon diferente (o jogo não deixa no mesmo).",
-        "**Megas novas (Legends Z-A) liberadas** (regra da casa), menos as da lista \"Megas do Z-A proibidas\" abaixo, que ficam fortes demais.",
-        "**Sem Tera** (Terastal Clause, como no Showdown)."
+        "**1 Mega por partida.** Megas novas (Legends Z-A) liberadas, menos **Starmie** e **Floette**.",
+        "**Sem Tera e sem Z-Move.**"
       ]
     },
     {
@@ -74,14 +74,11 @@
       "auto": "itens"
     },
     {
-      "titulo": "Na partida (cláusulas do Showdown)",
+      "titulo": "Na partida",
       "itens": [
-        "**Sleep Clause:** não pode deixar **2 Pokémon do adversário dormindo** ao mesmo tempo. Fez dormir o 2º: perde a partida. (Rest no próprio Pokémon não conta.)",
-        "**OHKO e Evasion Clause:** golpes de nocaute direto e de esquiva, e habilidades/itens de esquiva, proibidos (listas acima).",
-        "**Endless Battle Clause:** proibido prender a partida de propósito sem fim (ex.: loop de Leppa Berry + Recycle). A staff decide.",
-        "**Regra da casa (não é do Showdown):** 90 s por turno; estourou 3 vezes, perde. Limite de 100 turnos: ganha quem tiver mais Pokémon de pé; empatou, mais HP somado (%).",
+        "**90 s por turno;** estourou 3 vezes, perde. Limite de 50 turnos: ganha quem tiver mais Pokémon de pé; se empatar, ganha quem tiver mais HP somado (%).",
         "Caiu a conexão: perde, a não ser que o adversário aceite recomeçar. Bug: a staff pode mandar recomeçar. Abusar de bug desclassifica.",
-        "A staff confere o time antes de cada partida. Time diferente da ficha perde.",
+        "A staff confere a party antes de cada partida. Pokémon fora da ficha ou mais de 4 na party: perde.",
         "Caso não previsto: a staff decide. Desrespeito ou combinar resultado desclassifica."
       ]
     }
@@ -93,7 +90,7 @@
     "golpesMax": 4,
     "itemObrigatorio": false,
     "semEspecieRepetida": true,
-    "semItemRepetido": false,
+    "semItemRepetido": true,
     "golpeForaDaLista": "aviso"
   },
   "campos": [
@@ -116,112 +113,29 @@
   ],
   "aceites": [
     "Li e aceito o regulamento.",
-    "Nível 100, sem Pokémon repetido, sem lendários/paradoxos/Ultra Beasts, Mega e Z-Move dentro das regras, sem Tera."
+    "Doubles nível 50, levo 6 e jogo com 4, sem Pokémon nem item repetido, sem lendários/míticos/paradoxos/Ultra Beasts, 1 Mega por partida, sem Tera e sem Z-Move."
   ],
   "pokemon": {
     "gruposProibidos": [
       "lendario",
+      "mitico",
       "paradoxo",
       "ultra_besta"
     ],
     "proibidos": [
       {
-        "nome": "Sneasler",
-        "so": true,
-        "texto": "Sneasler"
-      },
-      {
-        "nome": "Darkrai",
-        "so": true,
-        "texto": "Darkrai"
-      },
-      {
-        "nome": "Arceus",
-        "so": true,
-        "texto": "Arceus"
-      },
-      {
-        "nome": "Genesect",
-        "so": true,
-        "texto": "Genesect"
-      },
-      {
-        "nome": "Magearna",
-        "so": true,
-        "texto": "Magearna"
-      },
-      {
-        "nome": "Marshadow",
-        "so": true,
-        "texto": "Marshadow"
-      },
-      {
-        "nome": "Dracovish",
-        "so": true,
-        "texto": "Dracovish"
-      },
-      {
-        "nome": "Dragapult",
-        "so": true,
-        "texto": "Dragapult"
-      },
-      {
-        "nome": "Espathra",
-        "so": true,
-        "texto": "Espathra"
-      },
-      {
-        "nome": "Palafin",
-        "so": true,
-        "texto": "Palafin"
-      },
-      {
-        "nome": "Baxcalibur",
-        "so": true,
-        "texto": "Baxcalibur"
-      },
-      {
-        "nome": "Annihilape",
-        "so": true,
-        "texto": "Annihilape"
-      },
-      {
         "nome": "Ursaluna",
         "forma": "Bloodmoon",
         "texto": "Ursaluna Lua de Sangue (o normal pode)"
-      },
-      {
-        "nome": "Deoxys",
-        "forma": "Normal",
-        "texto": "Deoxys (forma normal)"
-      },
-      {
-        "nome": "Deoxys",
-        "forma": "Attack",
-        "texto": "Deoxys Ataque"
-      },
-      {
-        "nome": "Deoxys",
-        "forma": "Speed",
-        "texto": "Deoxys Velocidade"
-      },
-      {
-        "nome": "Shaymin",
-        "forma": "Sky",
-        "texto": "Shaymin Céu (o normal pode)"
-      },
-      {
-        "nome": "Darmanitan",
-        "forma": "Galar",
-        "texto": "Darmanitan de Galar"
       }
     ],
     "liberados": [],
-    "notaLinha": "Lendários, Paradoxos e Ultra Bestas estão todos proibidos (regra da casa). Os outros são a lista de Ubers e AG do Showdown ([Gen 9] National Dex): só a espécie ou forma escrita, pré-evoluções e outras formas podem (Dreepy, Mankey, Deoxys Defesa, Shaymin normal...).",
+    "notaLinha": "Lendários, míticos, paradoxos e Ultra Beasts estão todos proibidos, como na Regulation H. Também é proibida a Ursaluna Lua de Sangue (regra da casa). O resto está liberado.",
     "notaGrupos": {
-      "lendario": "Todos, de qualquer forma (regra da casa).",
-      "paradoxo": "Todos (regra da casa).",
-      "ultra_besta": "Todas (regra da casa)."
+      "lendario": "Todos, de qualquer forma.",
+      "mitico": "Todos.",
+      "paradoxo": "Todos.",
+      "ultra_besta": "Todas."
     }
   },
   "mega": {
@@ -229,31 +143,14 @@
     "apenasClassicas": false,
     "habilidadeProibidaBloqueia": true,
     "proibidas": [
-      "Gengar",
-      "Blastoise",
-      "Alakazam",
       "Kangaskhan",
-      "Mewtwo",
-      "Blaziken",
       "Salamence",
-      "Metagross",
-      "Lucario"
+      "Gengar",
+      "Mewtwo"
     ],
     "proibidasZA": [
       "Starmie",
-      "Garchomp Z",
-      "Dragonite",
-      "Floette",
-      "Greninja",
-      "Lucario Z",
-      "Absol Z",
-      "Feraligatr",
-      "Staraptor",
-      "Raichu Y",
-      "Excadrill",
-      "Barbaracle",
-      "Delphox",
-      "Glimmora"
+      "Floette"
     ]
   },
   "habilidades": {
@@ -278,40 +175,22 @@
         "Double Team",
         "Minimize"
       ],
-      "Outros": [
-        "Assist",
-        "Baton Pass",
-        "Last Respects",
-        "Shed Tail"
+      "Sorte": [
+        "Swagger"
       ]
     }
   },
   "itens": {
     "proibidos": [
       "Bright Powder",
-      "Lax Incense",
       "King's Rock",
       "Quick Claw",
       "Razor Fang",
-      "Rusted Shield",
-      "Ultranecrozium-Z",
       "Starminite",
-      "Garchompite Z",
-      "Dragoninite",
-      "Floettite",
-      "Greninjite",
-      "Lucarionite Z",
-      "Absolite Z",
-      "Feraligite",
-      "Staraptite",
-      "Raichunite Y",
-      "Excadrite",
-      "Barbaracite",
-      "Delphoxite",
-      "Glimmoranite"
+      "Floettite"
     ],
-    "cristaisZ": true,
-    "nota": "Rusted Shield proibido porque Zamazenta Coroado é Uber (o Zamazenta normal pode). Cristais Z liberados (1 Z-Move por partida). Megas novas (Legends Z-A) liberadas, menos 14 pedras fortes demais (regra da casa): Starminite, Garchompite Z, Dragoninite, Floettite, Greninjite, Lucarionite Z, Absolite Z, Feraligite, Staraptite, Raichunite Y, Excadrite, Barbaracite, Delphoxite e Glimmoranite."
+    "cristaisZ": false,
+    "nota": "Sem cristais Z (Z-Move desligado). Megas novas (Legends Z-A) liberadas, menos Starminite e Floettite."
   },
   "tera": {
     "liberada": false
