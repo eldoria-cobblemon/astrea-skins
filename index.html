@@ -515,7 +515,7 @@ function enquadra(primeira) {
 }
 
 async function mostrar(x, v, primeira) {
-  if (soFoto(x)) return;
+  if (soFoto(x)) { $("v-foto").src = (v && v.foto) || x.foto; return; }
   $("carregando").hidden = false;
   animadas = [];
   try {
@@ -569,7 +569,7 @@ function abrir(x) {
   const primeira = vs.length ? atualiza() : null;
   if (!dlg.open) dlg.showModal();
   history.replaceState(null, "", "#" + x.id);
-  if (foto) { cancelAnimationFrame(raf); $("carregando").hidden = true; return; }
+  if (foto) { cancelAnimationFrame(raf); $("carregando").hidden = true; $("v-foto").src = (primeira && primeira.foto) || x.foto; return; }
   ajusta(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
   if (!girando) alternaGiro();
   mostrar(x, primeira, true);
