@@ -130,6 +130,9 @@ dialog::backdrop { background: #07040ecc; backdrop-filter: blur(3px); }
 .cena { position: relative; min-height: 360px; background: radial-gradient(60% 55% at 50% 58%, color-mix(in srgb, var(--r, var(--eter)) 24%, transparent), transparent 75%), linear-gradient(180deg, #0b0816, #1a1230); }
 .cena canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
 .cena canvas:active { cursor: grabbing; }
+.foto-grande { display: none; }
+#vis.so-foto .foto-grande { display: block; position: absolute; inset: 0; margin: auto; height: 86%; width: auto; max-width: 92%; object-fit: contain; image-rendering: pixelated; }
+#vis.so-foto .cena canvas, #vis.so-foto .cena .dica, #vis.so-foto .controles { display: none; }
 .cena .dica { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font-size: 13px; color: var(--apagado); pointer-events: none; }
 .cena .carregando[hidden] { display: none; }
 .cena .carregando { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--f-pixel); color: var(--apagado); }
@@ -214,7 +217,7 @@ footer b { font-family: var(--f-pixel); color: var(--texto); font-weight: 600; }
 <dialog id="vis" aria-label="Visualizador 3D">
   <button class="fechar" id="fechar" aria-label="Fechar">✕</button>
   <div class="vis">
-    <div class="cena" id="cena"><div class="carregando" id="carregando">Carregando...</div><div class="dica">arraste pra girar · role ou pince pra aproximar</div></div>
+    <div class="cena" id="cena"><img id="v-foto" class="foto-grande pix" alt=""><div class="carregando" id="carregando">Carregando...</div><div class="dica">arraste pra girar · role ou pince pra aproximar</div></div>
     <div class="info">
       <div class="tipo" id="v-tipo"></div>
       <h2 id="v-nome"></h2>
@@ -254,6 +257,11 @@ const CATS = [
   // "eventos" (Eventos e recompensas) fica oculto por enquanto (dono, 19/10)
 ];
 const NOME_VAR = { normal: "Normal", shiny: "Shiny", prismatica: "Prismática" };
+// Skins só com foto (Angela + dono, 17/12/2026): o visualizador 3D obriga o site a entregar o modelo e a textura de
+// cada skin (qualquer um baixava pela aba de rede, e outro servidor copiou). Categoria nesta lista = só a foto, e o
+// modelo/textura dela NÃO ficam no site (m3d/ e tex/). Pra voltar o 3D de uma categoria: tirar daqui E devolver os arquivos dela.
+const SO_FOTO = new Set(["loja", "armadura", "arma", "asa", "cosmetico", "pesca", "natureza", "historia", "boss", "emissario", "topdonator", "eventos"]);
+const soFoto = x => SO_FOTO.has(x.categoria);
 const NOME_FORMA = { mega: "Mega", mega_x: "Mega X", mega_y: "Mega Y", mega_z: "Mega Z", primal: "Primal", gmax: "Gigamax", dormindo: "Dormindo" };
 const nomeForma = f => NOME_FORMA[f] || f;
 const fmt = n => n == null ? "" : n.toLocaleString("pt-BR");
@@ -329,8 +337,8 @@ function card(x) {
   const pk = x.pokemon ? `<span class="esp">${esc(x.especie)}</span>` : "";
   const unico = !x.pokemon && x.preco != null ? `<div class="preco-grande">${eter(x.preco)}</div>` : "";
   const tag = (x.lendario ? `<div class="tag">Lendário</div>` : "") + ((x.formas || []).some(f => !f.pose) ? `<div class="mega">+ ${x.formas.filter(f => !f.pose).map(f => nomeForma(f.forma)).join(" / ")}</div>` : "");
-  return `<button class="skin${x.lendario ? " lendario" : ""}" data-id="${esc(x.id)}" aria-label="Ver ${esc(x.nome)} em 3D">
-    <div class="palco">${tag}<img class="pix" loading="lazy" decoding="async" src="${esc(x.foto)}" alt="${esc(x.nome)}"><div class="selo3d">3D</div></div>
+  return `<button class="skin${x.lendario ? " lendario" : ""}" data-id="${esc(x.id)}" aria-label="Ver ${esc(x.nome)}${soFoto(x) ? "" : " em 3D"}">
+    <div class="palco">${tag}<img class="pix" loading="lazy" decoding="async" src="${esc(x.foto)}" alt="${esc(x.nome)}">${soFoto(x) ? "" : `<div class="selo3d">3D</div>`}</div>
     <figcaption><b>${esc(x.nome)}</b>${pk}${serve(x)}${vars ? `<div class="vars">${vars}</div>` : ""}${unico}${(x.categoria !== "loja" && x.pokemon) || (!x.pokemon && x.preco == null) ? `<span class="onde">${esc(x.detalhe)}</span>` : ""}</figcaption></button>`;
 }
 
@@ -507,6 +515,7 @@ function enquadra(primeira) {
 }
 
 async function mostrar(x, v, primeira) {
+  if (soFoto(x)) return;
   $("carregando").hidden = false;
   animadas = [];
   try {
@@ -523,7 +532,11 @@ async function mostrar(x, v, primeira) {
 
 function abrir(x) {
   if (!x || x.misterio) return;
-  prepara3D(); atual = x;
+  const foto = soFoto(x);
+  if (!foto) prepara3D();
+  atual = x;
+  dlg.classList.toggle("so-foto", foto);
+  $("v-foto").src = foto ? x.foto : ""; $("v-foto").alt = foto ? x.nome : "";
   const cat = CATS.find(c => c.id === x.categoria);
   const cor = x.lendario ? "var(--lenda)" : `var(${cat.cor})`;
   dlg.style.setProperty("--r", cor);
@@ -556,6 +569,7 @@ function abrir(x) {
   const primeira = vs.length ? atualiza() : null;
   if (!dlg.open) dlg.showModal();
   history.replaceState(null, "", "#" + x.id);
+  if (foto) { cancelAnimationFrame(raf); $("carregando").hidden = true; return; }
   ajusta(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
   if (!girando) alternaGiro();
   mostrar(x, primeira, true);
