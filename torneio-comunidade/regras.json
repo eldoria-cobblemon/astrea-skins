@@ -9,7 +9,7 @@
     "Singles",
     "6 contra 6",
     "Nível 100",
-    "Só Kanto (#001–#143)",
+    "Só Kanto (#001–#151)",
     "Sem Team Preview",
     "Sem Mega, Tera, Z-Move e Dynamax",
     "Partida única"
@@ -59,7 +59,7 @@
     {
       "titulo": "Pokémon permitidos",
       "itens": [
-        "**Só Pokémon da Pokédex de Kanto (#001 ao #143).**",
+        "**Só Pokémon da Pokédex de Kanto (#001 ao #151).**",
         "**Evoluções de outras gerações não valem** (ex.: Crobat, Scizor, Magnezone, Sylveon).",
         "**Formas regionais não valem** (Alola, Galar, Hisui, Paldea). Só a forma normal de Kanto.",
         "**Tipo Fada liberado.**"
@@ -309,9 +309,17 @@
         "kabuto",
         "kabutops",
         "aerodactyl",
-        "snorlax"
+        "snorlax",
+        "articuno",
+        "zapdos",
+        "moltres",
+        "dratini",
+        "dragonair",
+        "dragonite",
+        "mewtwo",
+        "mew"
       ],
-      "motivo": "Fora da Pokédex de Kanto (#001 ao #143, só a forma normal)"
+      "motivo": "Fora da Pokédex de Kanto (#001 ao #151, só a forma normal)"
     }
   },
   "mega": {
