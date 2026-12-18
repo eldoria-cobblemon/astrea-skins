@@ -132,7 +132,7 @@ dialog::backdrop { background: #07040ecc; backdrop-filter: blur(3px); }
 .cena canvas:active { cursor: grabbing; }
 .foto-grande { display: none; }
 #vis.so-foto .foto-grande { display: block; position: absolute; inset: 0; margin: auto; height: 86%; width: auto; max-width: 92%; object-fit: contain; image-rendering: pixelated; }
-#vis.so-foto .cena canvas, #vis.so-foto .cena .dica, #vis.so-foto .controles { display: none; }
+#vis.so-foto .cena canvas, #vis.so-foto .cena .dica, #vis.so-foto .controles { display: none !important; } /* !important: o three.js poe display:block direto no canvas */
 .cena .dica { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font-size: 13px; color: var(--apagado); pointer-events: none; }
 .cena .carregando[hidden] { display: none; }
 .cena .carregando { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--f-pixel); color: var(--apagado); }
