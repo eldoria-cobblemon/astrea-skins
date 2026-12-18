@@ -241,6 +241,7 @@ footer b { font-family: var(--f-pixel); color: var(--texto); font-weight: 600; }
 <script type="module">
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { pega, monta } from "./cofre.js";
 
 const CATS = [
   { id: "loja", nome: "Loja de Skins", cor: "--c-loja", sub: "Compradas com Éter no Mercado. A vitrine troca todo dia às 21h, então fique de olho na sua favorita. Cada skin tem a versão normal, a shiny e a prismática, cada uma com seu preço." },
@@ -257,11 +258,10 @@ const CATS = [
   // "eventos" (Eventos e recompensas) fica oculto por enquanto (dono, 19/10)
 ];
 const NOME_VAR = { normal: "Normal", shiny: "Shiny", prismatica: "Prismática" };
-// Skins só com foto (Angela + dono, 17/12/2026): o visualizador 3D obriga o site a entregar o modelo e a textura de
-// cada skin (qualquer um baixava pela aba de rede, e outro servidor copiou). Categoria nesta lista = só a foto, e o
-// modelo/textura dela NÃO ficam no site (m3d/ e tex/). Pra voltar o 3D de uma categoria: tirar daqui E devolver os arquivos dela.
-const SO_FOTO = new Set(["loja", "armadura", "arma", "asa", "cosmetico", "pesca", "natureza", "historia", "boss", "emissario", "topdonator", "eventos"]);
-const soFoto = x => SO_FOTO.has(x.categoria);
+// 3D protegido (Angela + dono, 18/12/2026): o site NÃO guarda modelo nem textura. Skin com "cod" no catálogo abre em 3D
+// pelo cofre (cofre.js); sem "cod", com "soFoto": true, ou de categoria desta lista = só a foto. Nunca devolver m3d/ nem tex/.
+const SO_FOTO = new Set(["asa"]);
+const soFoto = x => SO_FOTO.has(x.categoria) || !!x.soFoto || !((x.variantes || [x])[0] || {}).cod;
 const NOME_FORMA = { mega: "Mega", mega_x: "Mega X", mega_y: "Mega Y", mega_z: "Mega Z", primal: "Primal", gmax: "Gigamax", dormindo: "Dormindo" };
 const nomeForma = f => NOME_FORMA[f] || f;
 const fmt = n => n == null ? "" : n.toLocaleString("pt-BR");
@@ -370,10 +370,9 @@ let aura = null, tAnt = 0;
 
 /* névoa/aura de partículas (imita a partícula Snowstorm da skin no jogo). Campo "aura" no item do catálogo:
    {tex, quadros, centro:[x,y,z] (px do modelo), caixa:[hx,hy,hz] (blocos), taxa, max, tam:[min,max] (blocos), cores:[[pos,"#rrggbbaa"],...]} */
-function criaAura(cfg) {
+function criaAura(cfg, base) {
   const g = new THREE.Group(), vivas = [], n = cfg.quadros || 1;
-  const base = loader.load("tex/" + cfg.tex, t => { t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; });
-  const mapas = [...Array(n)].map((_, k) => { const c = base.clone(); c.repeat.set(1 / n, 1); c.offset.set(k / n, 0); return c; });
+  const mapas = [...Array(n)].map((_, k) => { const c = base.clone(); c.repeat.set(1 / n, 1); c.offset.set(k / n, 0); c.needsUpdate = true; return c; });
   const cores = (cfg.cores || [[0, "#ffffff00"], [0.15, "#ffffffff"], [1, "#ffffff00"]]).map(([p, h]) =>
     [p, new THREE.Color("#" + h.slice(1, 7)), parseInt(h.slice(7, 9) || "ff", 16) / 255]);
   const cor = (f, alvo) => {
@@ -405,8 +404,7 @@ function criaAura(cfg) {
     }
   } };
 }
-const cacheModelo = new Map(), cacheTex = new Map();
-const loader = new THREE.TextureLoader();
+let solta = null, pedido = 0;
 
 function prepara3D() {
   if (renderer) return;
@@ -437,96 +435,39 @@ function loop(t) {
   const dt = tAnt ? Math.min(0.05, (t - tAnt) / 1000) : 0; tAnt = t;
   if (aura) aura.passo(dt);
   for (const a of animadas) {
-    const f = Math.floor(t / 1000 * a.fps) % a.n;
-    a.tex.offset.y = 1 - (f + 1) / a.n;
+    a.troca(Math.floor(t / 1000 * a.fps) % a.n);
   }
   controls.update(); renderer.render(scene, camera);
 }
 
-async function modelo(arq) {
-  if (!cacheModelo.has(arq)) cacheModelo.set(arq, fetch("m3d/" + arq).then(r => r.json()));
-  return cacheModelo.get(arq);
-}
-function textura(info) {
-  const chave = info.arq;
-  if (!cacheTex.has(chave)) cacheTex.set(chave, new Promise((ok, erro) => loader.load("tex/" + info.arq, t => {
-    t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.colorSpace = THREE.SRGBColorSpace;
-    ok(t);
-  }, undefined, erro)));
-  return cacheTex.get(chave).then(t => {
-    const c = t.clone(); c.needsUpdate = true;
-    const n = info.quadros || 1; c.repeat.set(1, 1 / n); c.offset.set(0, 1 - 1 / n);
-    if (n > 1 && info.fps) animadas.push({ tex: c, n, fps: info.fps });
-    return c;
-  });
-}
-
-function geometria(q, tw, th) {
-  const nq = q.length / 20, pos = new Float32Array(nq * 12), uv = new Float32Array(nq * 8), idx = [];
-  for (let i = 0; i < nq; i++) {
-    const o = i * 20;
-    for (let k = 0; k < 12; k++) pos[i * 12 + k] = q[o + k] / 16;
-    for (let k = 0; k < 4; k++) { uv[i * 8 + k * 2] = q[o + 12 + k * 2] / tw; uv[i * 8 + k * 2 + 1] = 1 - q[o + 13 + k * 2] / th; }
-    const b = i * 4; idx.push(b, b + 1, b + 2, b, b + 2, b + 3);
-  }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-  g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
-  g.setIndex(idx); g.computeVertexNormals();
-  return g;
-}
-
-async function montar(m, texs, emi) {
-  const partes = m.partes || [{ q: m.q, t: 0 }];
-  const novo = new THREE.Group();
-  for (const p of partes) {
-    const g = geometria(p.q, m.tw, m.th);
-    const mapa = await textura(texs[p.t]);
-    novo.add(new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: mapa, transparent: true, alphaTest: 0.04, side: THREE.DoubleSide })));
-    if (emi) {
-      const em = await textura(emi);
-      // A CAMADA ACESA SÓ CLAREIA, NUNCA ESCURECE. No jogo o brilho não apaga o corpo: quando o quadro do brilho está
-      // escuro, o que aparece é o corpo. Aqui ele estava sendo misturado por transparência e os quadros são opacos
-      // (alpha 255), então o pixel escuro do brilho TROCAVA o pixel do corpo; com 16 quadros a 8 por segundo virava
-      // um pisca-pisca entre a cor certa e um borrão escuro - gritante na boca e nos dentes do Dracovish, que é onde
-      // o âmbar pulsa. Agora a mistura é "fica o mais claro dos dois" (MaxEquation): brilho claro continua aparecendo
-      // exatamente como antes, brilho escuro some e o corpo fica. Não escolhi somar porque somar estoura os pixels
-      // que já são claros nos dois - as pontas douradas do Toxapex do Cais, por exemplo, viravam branco.
-      // O premultiplyAlpha é para o brilho de meia-transparência (Snorlax Natal) continuar fraco: o Max ignora o
-      // alpha na hora de misturar, então o alpha precisa já estar embutido na cor quando a textura sobe pra placa.
-      em.premultiplyAlpha = true;
-      const mesh = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: em, transparent: true, depthWrite: false, side: THREE.DoubleSide,
-        blending: THREE.CustomBlending, blendEquation: THREE.MaxEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor,
-        polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }));
-      mesh.renderOrder = 1; novo.add(mesh);
-    }
-  }
-  return novo;
-}
-
 function enquadra(primeira) {
-  const box = new THREE.Box3().setFromObject(grupo), c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
-  grupo.position.sub(c);
+  const [mn, mx] = grupo.userData.caixa.map(v => new THREE.Vector3(...v)), box = new THREE.Box3(mn, mx), c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
+  grupo.position.copy(c).negate();
   const raio = Math.max(s.x, s.y, s.z) * 0.62 + 0.05;
   const d = raio / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * (camera.aspect < 1 ? 1.25 : 1);
   if (primeira) camera.position.set(d * 0.55, d * 0.22, d * 0.8);
   else camera.position.setLength(d);
   controls.target.set(0, 0, 0); controls.minDistance = d * 0.25; controls.maxDistance = d * 3; controls.update();
+  camera.near = d * 0.02; camera.far = d * 6; camera.updateProjectionMatrix();   // folhas quase encostadas param de piscar
 }
 
+// foto no lugar do 3D (asa, limite de skins por visita, cofre fora do ar)
+function mostraFoto(x, v) {
+  dlg.classList.add("so-foto"); $("v-foto").src = (v && v.foto) || x.foto; $("v-foto").alt = x.nome; $("carregando").hidden = true;
+}
 async function mostrar(x, v, primeira) {
-  if (soFoto(x)) { $("v-foto").src = (v && v.foto) || x.foto; return; }
+  const meu = ++pedido;
+  if (soFoto(x)) return mostraFoto(x, v);
   $("carregando").hidden = false;
-  animadas = [];
   try {
-    const m = await modelo(v ? v.modelo : x.modelo);
-    const novo = await montar(m, v ? [v.tex] : x.texturas, v ? v.emi : null);
-    if (atual !== x) return;
-    if (grupo) { scene.remove(grupo); grupo.traverse(o => o.material && o.material.dispose()); }
-    grupo = novo; scene.add(grupo); enquadra(primeira);
+    const m = monta(THREE, await pega((v || x).cod));
+    if (atual !== x || meu !== pedido) return m.solta();
+    if (grupo) { scene.remove(grupo); solta(); }
+    dlg.classList.remove("so-foto");
+    grupo = m.grupo; solta = m.solta; animadas = m.animadas; grupo.userData.caixa = m.caixa; scene.add(grupo); ajusta(); enquadra(primeira);
     aura = null;
-    if (x.aura) { aura = criaAura(x.aura); grupo.add(aura.g); for (let i = 0; i < 40; i++) aura.passo(0.05); }
-  } catch (e) { $("carregando").textContent = "Não deu pra carregar o modelo."; return; }
+    if (m.aura) { aura = criaAura(m.aura.cfg, m.aura.tex); grupo.add(aura.g); for (let i = 0; i < 40; i++) aura.passo(0.05); }
+  } catch (e) { if (atual === x && meu === pedido) mostraFoto(x, v); return; }
   $("carregando").hidden = true;
 }
 
@@ -534,9 +475,9 @@ function abrir(x) {
   if (!x || x.misterio) return;
   const foto = soFoto(x);
   if (!foto) prepara3D();
+  if (atual !== x && grupo) { scene.remove(grupo); solta(); grupo = null; animadas = []; aura = null; }
   atual = x;
   dlg.classList.toggle("so-foto", foto);
-  $("v-foto").src = foto ? x.foto : ""; $("v-foto").alt = foto ? x.nome : "";
   const cat = CATS.find(c => c.id === x.categoria);
   const cor = x.lendario ? "var(--lenda)" : `var(${cat.cor})`;
   dlg.style.setProperty("--r", cor);
@@ -569,7 +510,7 @@ function abrir(x) {
   const primeira = vs.length ? atualiza() : null;
   if (!dlg.open) dlg.showModal();
   history.replaceState(null, "", "#" + x.id);
-  if (foto) { cancelAnimationFrame(raf); $("carregando").hidden = true; $("v-foto").src = (primeira && primeira.foto) || x.foto; return; }
+  if (foto) { cancelAnimationFrame(raf); return mostrar(x, primeira, true); }
   ajusta(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
   if (!girando) alternaGiro();
   mostrar(x, primeira, true);
@@ -580,7 +521,7 @@ $("b-girar").addEventListener("click", alternaGiro);
 $("b-frente").addEventListener("click", () => grupo && enquadra(true));
 $("fechar").addEventListener("click", () => dlg.close());
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
-dlg.addEventListener("close", () => { cancelAnimationFrame(raf); atual = null; history.replaceState(null, "", location.pathname + location.search); });
+dlg.addEventListener("close", () => { if (dlg.open) return; /* aviso atrasado: outra skin já abriu */ cancelAnimationFrame(raf); atual = null; history.replaceState(null, "", location.pathname + location.search); });
 
 iniciar();
 </script>

@@ -1,0 +1,55 @@
+// 3D protegido (18/12/2026): pede a skin ao cofre, decifra na memória e monta o grupo do three.
+// O site NÃO tem modelo nem textura: cada variante do catálogo só tem o código "cod". Gerador e servidor: projeto do Yure.
+const API = ["localhost", "127.0.0.1"].includes(location.hostname) ? "http://localhost:8773" : "https://astrea-cofre.yurebomfim.workers.dev";
+const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const guardadas = new Map();   // as últimas abertas, pra trocar Normal/Shiny sem pedir de novo
+
+async function busca(cod) {
+  const post = (r, c) => fetch(API + r, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(c) })
+    .then(async x => { if (!x.ok) throw Error((await x.json().catch(() => ({}))).erro || "servidor"); return x; });
+  const { passe } = await (await post("/passe", { cod })).json(), alg = { name: "ECDH", namedCurve: "P-256" }, c = crypto.subtle;
+  const meu = await c.generateKey(alg, false, ["deriveBits"]);
+  const b = await (await post("/skin", { passe, pub: b64(await c.exportKey("raw", meu.publicKey)) })).arrayBuffer();
+  const dele = await c.importKey("raw", b.slice(0, 65), alg, false, []);
+  const base = await c.importKey("raw", await c.deriveBits({ name: "ECDH", public: dele }, meu.privateKey, 256), "HKDF", false, ["deriveKey"]);
+  const k = await c.deriveKey({ name: "HKDF", hash: "SHA-256", salt: new Uint8Array(), info: new TextEncoder().encode(passe) }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  return abreCasca(await c.decrypt({ name: "AES-GCM", iv: b.slice(65, 77) }, k, b.slice(77)));
+}
+export const abreCasca = z => new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer();
+
+export function pega(cod) {
+  let p = guardadas.get(cod);
+  if (!p) { p = busca(cod); p.catch(() => guardadas.delete(cod)); }
+  guardadas.delete(cod); guardadas.set(cod, p);
+  if (guardadas.size > 8) guardadas.delete(guardadas.keys().next().value);
+  return p;
+}
+
+// devolve { grupo, caixa, animadas: [{n, fps, troca(quadro)}], aura: {cfg, tex} | null, solta() }
+export function monta(THREE, buf) {
+  const nc = new DataView(buf).getUint32(0, true), c = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, nc)));
+  let o = 4 + nc; const uv = new Float32Array(buf, o, c.n * 6); o += c.n * 24;
+  const u = new Uint16Array(buf, o, c.n * 9), pos = new Float32Array(c.n * 9); o += c.n * 18; o += (4 - c.n * 18 % 4) % 4;
+  for (let i = 0; i < pos.length; i++) pos[i] = c.min[i % 3] + u[i] / 65535 * c.tam[i % 3];
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.BufferAttribute(uv, 2)); g.computeVertexNormals();
+  const soltar = [g], animadas = [], grupo = new THREE.Group();
+  const tex = (dados, w, h, pre) => { const t = new THREE.DataTexture(dados, w, h); t.colorSpace = THREE.SRGBColorSpace; t.premultiplyAlpha = pre; t.needsUpdate = true; soltar.push(t); return t; };
+  for (const k of c.camadas) {
+    const ts = []; for (let i = 0; i < k.n; i++) { ts.push(tex(new Uint8Array(buf, o, c.w * c.h * 4), c.w, c.h, k.acesa)); o += c.w * c.h * 4; }
+    // a camada acesa só clareia, nunca escurece: fica o mais claro dos dois (MaxEquation), com o alpha já embutido na cor
+    const m = k.acesa ? new THREE.MeshBasicMaterial({ map: ts[0], transparent: true, depthWrite: false, side: THREE.DoubleSide,
+        blending: THREE.CustomBlending, blendEquation: THREE.MaxEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor,
+        polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 })
+      : new THREE.MeshLambertMaterial({ map: ts[0], transparent: true, alphaTest: 0.04, side: THREE.DoubleSide });
+    const mesh = new THREE.Mesh(g, m); mesh.renderOrder = k.acesa ? 1 : 0; grupo.add(mesh); soltar.push(m);
+    if (k.n > 1 && k.fps) animadas.push({ n: k.n, fps: k.fps, troca: f => { m.map = ts[f]; } });
+  }
+  let aura = null;
+  if (c.aura) {
+    const { w, h } = c.aura, de = new Uint8Array(buf, o, w * h * 4), pra = new Uint8Array(w * h * 4);
+    for (let y = 0; y < h; y++) pra.set(de.subarray(y * w * 4, (y + 1) * w * 4), (h - 1 - y) * w * 4);
+    aura = { cfg: c.aura, tex: tex(pra, w, h, false) };
+  }
+  return { grupo, caixa: c.caixa, animadas, aura, solta: () => soltar.forEach(x => x.dispose()) };
+}
