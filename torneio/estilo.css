@@ -264,3 +264,13 @@ textarea.entrada { min-height: 220px; resize: vertical; font: 14px/1.4 ui-monosp
 }
 @media (max-width: 420px) { .grade2 { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* chave formato 2 (todo mundo joga a 1ª rodada; posições calculadas no chave.js) */
+.chave-livre { position: relative; }
+.chave-livre .ch-linhas { position: absolute; left: 0; top: 0; pointer-events: none; }
+.chave-livre .ch-linhas path { fill: none; stroke: #ffffff2a; stroke-width: 2; }
+.chave-livre .ch-tit { position: absolute; top: 0; }
+.chave-livre .ch-tit small { display: inline; margin-left: 4px; }
+.chave-livre .ch-pos { position: absolute; width: 210px; height: 78px; }
+.chave-livre .ch-partida { height: 100%; grid-template-rows: 1fr 1fr; }
+.chave-livre .ch-jog { min-height: 0; }
