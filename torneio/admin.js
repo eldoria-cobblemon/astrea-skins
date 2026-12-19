@@ -225,7 +225,7 @@ function desenharChaveAba() {
     c.innerHTML = `<section class="bloco" style="--c:var(--lenda)">
       <h2>Montar a chave</h2>
       <p class="nota">Quando todo mundo estiver inscrito e conferido, clique em criar: os nicks são sorteados e a chave sai pronta
-        (mata-mata${ctx.regras.id ? '' : ''}, com bye automático se o número não fechar, disputa de 3º e final melhor de 3).</p>
+        (mata-mata em que todo mundo joga a 1ª rodada; só passa direto 1 jogador quando a rodada tem número ímpar, nunca o mesmo 2x seguidas; disputa de 3º e final melhor de 3).</p>
       <div class="premios">
         <div class="premio" style="--c:var(--ok)"><span>Aprovados</span><b>${aprovadas.length}</b></div>
         <div class="premio" style="--c:var(--aviso)"><span>Pendentes</span><b>${pendentes.length}</b></div>
@@ -240,8 +240,7 @@ function desenharChaveAba() {
     const atualizarBotao = () => {
       const n = quantos();
       $('#b-criar').disabled = n < 2;
-      let p = 2; while (p < n) p *= 2;
-      $('#aviso-criar').textContent = n < 2 ? 'Precisa de pelo menos 2 jogadores.' : `${n} jogadores → chave de ${p}${p > n ? ` (${p - n} passa${p - n > 1 ? 'm' : ''} direto na 1ª rodada)` : ''}.`;
+      $('#aviso-criar').textContent = n < 2 ? 'Precisa de pelo menos 2 jogadores.' : `${n} jogadores → ${Math.floor(n / 2)} partida${n >= 4 ? 's' : ''} na 1ª rodada${n % 2 ? ' (1 passa direto)' : ''}.`;
     };
     $('#inc-pend')?.addEventListener('change', atualizarBotao);
     atualizarBotao();
