@@ -25,14 +25,43 @@ export function pega(cod) {
   return p;
 }
 
+// Casca v2 (21/12/2026): o que vai pra placa de vídeo é bagunça (quem grava a placa leva lixo). Aqui, dentro do shader:
+// posição = número guardado menos o hash pcg do índice (gl_VertexID) com a chave da skin; textura = blocos 8x8 trocados
+// de lugar por s = (a*t + b) mod N. Mesma conta do tools/site_skins/cofre/embaralha.py.
+const PCG = `uint cofreH(uint x){ x = x * 747796405u + 2891336453u; x = ((x >> ((x >> 28u) + 4u)) ^ x) * 277803737u; return (x >> 22u) ^ x; }
+uniform uint cofreK; uniform vec3 cofreMin; uniform vec3 cofreTam; uniform uvec4 cofreB; uniform uint cofreLinhas;`;
+function cofreShader(THREE, m, c) {
+  m.onBeforeCompile = s => {
+    s.uniforms.cofreK = { value: c.k >>> 0 }; s.uniforms.cofreMin = { value: new THREE.Vector3(...c.min) };
+    s.uniforms.cofreTam = { value: new THREE.Vector3(...c.tam) }; s.uniforms.cofreB = { value: new Uint32Array(c.b.slice(0, 4)) };
+    s.uniforms.cofreLinhas = { value: c.b[4] >>> 0 };
+    s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\n" + PCG).replace("#include <begin_vertex>",
+      `uvec3 cofreE = uvec3(position + 0.5); uint cofreI = uint(gl_VertexID) * 3u;
+       uvec3 cofreQ = (cofreE - (uvec3(cofreH(cofreI ^ cofreK), cofreH((cofreI + 1u) ^ cofreK), cofreH((cofreI + 2u) ^ cofreK)) & 0xFFFFu)) & 0xFFFFu;
+       vec3 transformed = cofreMin + vec3(cofreQ) / 65535.0 * cofreTam;`);
+    s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\n" + PCG).replace("#include <map_fragment>",
+      `#ifdef USE_MAP
+       ivec2 cofreS = textureSize(map, 0); ivec2 cofreP = clamp(ivec2(floor(vMapUv * vec2(cofreS))), ivec2(0), cofreS - 1);
+       uint cofreBy = uint(cofreP.y) >> 3u;
+       if (cofreB.y > 1u && cofreBy < cofreLinhas && uint(cofreP.x) >> 3u < cofreB.x) {
+         uint cofreT = cofreBy * cofreB.x + (uint(cofreP.x) >> 3u), cofreD = (cofreB.z * cofreT + cofreB.w) % cofreB.y;
+         cofreP = ivec2(int((cofreD % cofreB.x) << 3u) + (cofreP.x & 7), int((cofreD / cofreB.x) << 3u) + (cofreP.y & 7));
+       }
+       diffuseColor *= texelFetch(map, cofreP, 0);
+       #endif`);
+  };
+}
+
 // devolve { grupo, caixa, animadas: [{n, fps, troca(quadro)}], aura: {cfg, tex} | null, solta() }
 export function monta(THREE, buf) {
   const nc = new DataView(buf).getUint32(0, true), c = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, nc)));
   let o = 4 + nc; const uv = new Float32Array(buf, o, c.n * 6); o += c.n * 24;
   const u = new Uint16Array(buf, o, c.n * 9), pos = new Float32Array(c.n * 9); o += c.n * 18; o += (4 - c.n * 18 % 4) % 4;
-  for (let i = 0; i < pos.length; i++) pos[i] = c.min[i % 3] + u[i] / 65535 * c.tam[i % 3];
+  const v2 = c.v === 2;   // casca v2: posição e textura chegam embaralhadas e só o shader (cofreShader) desfaz
+  for (let i = 0; i < pos.length; i++) pos[i] = v2 ? u[i] : c.min[i % 3] + u[i] / 65535 * c.tam[i % 3];
   const g = new THREE.BufferGeometry();
-  g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.BufferAttribute(uv, 2)); g.computeVertexNormals();
+  g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+  if (!v2) g.computeVertexNormals();
   const soltar = [g], animadas = [], grupo = new THREE.Group();
   const tex = (dados, w, h, pre) => { const t = new THREE.DataTexture(dados, w, h); t.colorSpace = THREE.SRGBColorSpace; t.premultiplyAlpha = pre; t.needsUpdate = true; soltar.push(t); return t; };
   for (const k of c.camadas) {
@@ -41,8 +70,10 @@ export function monta(THREE, buf) {
     const m = k.acesa ? new THREE.MeshBasicMaterial({ map: ts[0], transparent: true, depthWrite: false, side: THREE.DoubleSide,
         blending: THREE.CustomBlending, blendEquation: THREE.MaxEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor,
         polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 })
-      : new THREE.MeshLambertMaterial({ map: ts[0], transparent: true, alphaTest: 0.04, side: THREE.DoubleSide });
+      : new THREE.MeshLambertMaterial({ map: ts[0], transparent: true, alphaTest: 0.04, side: THREE.DoubleSide, flatShading: v2 });
+    if (v2) cofreShader(THREE, m, c);
     const mesh = new THREE.Mesh(g, m); mesh.renderOrder = k.acesa ? 1 : 0; grupo.add(mesh); soltar.push(m);
+    if (v2) mesh.frustumCulled = false;   // a caixa da geometria embaralhada não é a da skin
     if (k.n > 1 && k.fps) animadas.push({ n: k.n, fps: k.fps, troca: f => { m.map = ts[f]; } });
   }
   let aura = null;
