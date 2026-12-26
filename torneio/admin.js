@@ -1,7 +1,7 @@
 // Painel da staff: ver, aprovar e recusar inscrições; conferir times na hora da partida.
 import { validar, timeEmTexto, tid, tiposEmComum } from './validar.js';
 import { API, carregar, esc, miniTime, toast, copiar, spriteHtml, tipoCor } from './comum.js';
-import { criarChave, marcar, desenharChave, nomeRodada, teveResultado, podio } from './chave.js';
+import { criarChave, marcar, desenharChave, nomeRodada, teveResultado, podio, recalcular } from './chave.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 // Painel dos Torneios da Comunidade (staffs): mesmo painel, outro servidor/senhas. Liga com <meta name="astrea-modo" content="comunidade">.
@@ -260,6 +260,7 @@ function desenharChaveAba() {
       <h2>Chave <span class="n">${ch.jogadores.length} jogadores${est.por ? ` · mexida por ${esc(est.por)} ${esc(quando(est.atualizado_em))}` : ''}</span></h2>
       <div class="linha-botoes">
         ${!teveResultado(ch) ? '<button class="btn peq" id="b-sortear">Sortear de novo</button>' : ''}
+        <button class="btn peq" id="b-trocar">Trocar jogador</button>
         <button class="btn peq" id="b-rec">Atualizar</button>
         <button class="btn peq" id="b-copiar-chave">Copiar resultado</button>
         <button class="btn peq perigo" id="b-apagar-chave">Apagar chave</button>
@@ -290,6 +291,24 @@ function desenharChaveAba() {
   area.addEventListener('focusout', esconderBalao);
 
   $('#b-rec').addEventListener('click', abrirChave);
+  // troca quem desistiu por outro inscrito, no mesmo lugar da chave (o resto não muda)
+  $('#b-trocar').addEventListener('click', async () => {
+    const sai = (prompt(`Quem sai da chave? Digite o nick exato.\nNa chave: ${ch.jogadores.join(', ')}`) || '').trim();
+    if (!sai) return;
+    if (!ch.jogadores.includes(sai)) { toast(`${sai} não está na chave`, 4000); return; }
+    const livres = dados.inscricoes.filter((i) => i.status !== 'recusada' && !ch.jogadores.includes(i.nick)).map((i) => i.nick);
+    const entra = (prompt(`Quem entra no lugar de ${sai}? Digite o nick exato.${livres.length ? `\nInscritos fora da chave: ${livres.join(', ')}` : ''}`) || '').trim();
+    if (!entra) return;
+    if (ch.jogadores.includes(entra)) { toast(`${entra} já está na chave`, 4000); return; }
+    if (!dados.inscricoes.some((i) => i.nick === entra) && !confirm(`${entra} não tem inscrição (sem time no painel). Colocar mesmo assim?`)) return;
+    const copia = structuredClone(ch);
+    const troca = (n) => (n === sai ? entra : n);
+    copia.jogadores = copia.jogadores.map(troca);
+    for (const rod of copia.rodadas) for (const m of rod) { m.a = troca(m.a); m.b = troca(m.b); m.v = troca(m.v); }
+    if (copia.terceiro) { copia.terceiro.a = troca(copia.terceiro.a); copia.terceiro.b = troca(copia.terceiro.b); copia.terceiro.v = troca(copia.terceiro.v); }
+    recalcular(copia);
+    if (await salvar(copia, `trocou ${sai} por ${entra}`)) { desenharChaveAba(); toast(`${entra} entrou no lugar de ${sai}`); }
+  });
   $('#b-sortear')?.addEventListener('click', async () => {
     const nova = criarChave(ch.jogadores, { terceiro: !!ch.terceiro, finalMd3: ch.finalMd3 });
     if (await salvar(nova, 'sorteou a chave de novo')) { desenharChaveAba(); toast('Sorteada de novo'); }
