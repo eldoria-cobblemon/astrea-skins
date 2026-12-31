@@ -271,7 +271,7 @@ function abrir(x, em3d) {
   $("v-onde").innerHTML = `<h2>Como conseguir</h2><p>${esc(x.detalhe)}</p>` + (x.serve ? `<br><h2>Serve em</h2><p>${esc(x.serve.armas)}</p>` : "");
   const atualiza = () => {
     const f = formas[fi], v = f.variantes.find(o => o.tipo === tp) || f.variantes[0], base = vs.find(o => o.tipo === tp) || vs[0];
-    $("v-nome").textContent = (base ? base.nome : x.nome) + (f.forma ? " · " + nomeForma(f.forma) : "");
+    $("v-nome").textContent = base ? base.nome : x.nome;
     $("v-vars").querySelectorAll("button").forEach(b => { b.classList.toggle("ativa", b.dataset.t === v?.tipo); b.disabled = !f.variantes.some(o => o.tipo === b.dataset.t); });
     $("v-formas").querySelectorAll("button").forEach((b, i) => b.classList.toggle("ativo", i === fi));
     return v;
