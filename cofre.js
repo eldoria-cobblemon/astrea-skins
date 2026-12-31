@@ -35,8 +35,9 @@ const ANIM = `uniform highp sampler2D cofreA; uniform vec3 cofreF; attribute flo
 vec3 cofreAnda(vec3 p){ int x = int(cofreG + 0.5) * 3; vec4 q = vec4(p, 1.0); vec3 r;
   for (int i = 0; i < 3; i++) r[i] = dot(mix(texelFetch(cofreA, ivec2(x + i, int(cofreF.x)), 0), texelFetch(cofreA, ivec2(x + i, int(cofreF.y)), 0), cofreF.z), q);
   return r; }`;
-function cofreShader(THREE, m, c, anim) {
-  m.customProgramCacheKey = () => "cofre" + (anim ? "A" : "");
+// parte = 1: só o que é opaco (tapa o que está atrás) | 2: só o vidro (deixa ver) | 0: tudo junto
+function cofreShader(THREE, m, c, anim, parte = 0) {
+  m.customProgramCacheKey = () => "cofre" + (anim ? "A" : "") + parte;
   m.onBeforeCompile = s => {
     s.uniforms.cofreK = { value: c.k >>> 0 }; s.uniforms.cofreMin = { value: new THREE.Vector3(...c.min) };
     s.uniforms.cofreTam = { value: new THREE.Vector3(...c.tam) }; s.uniforms.cofreB = { value: new Uint32Array(c.b.slice(0, 4)) };
@@ -54,10 +55,12 @@ function cofreShader(THREE, m, c, anim) {
          uint cofreT = cofreBy * cofreB.x + (uint(cofreP.x) >> 3u), cofreD = (cofreB.z * cofreT + cofreB.w) % cofreB.y;
          cofreP = ivec2(int((cofreD % cofreB.x) << 3u) + (cofreP.x & 7), int((cofreD / cofreB.x) << 3u) + (cofreP.y & 7));
        }
-       diffuseColor *= texelFetch(map, cofreP, 0);
+       diffuseColor *= texelFetch(map, cofreP, 0);` + ["", "\n if (diffuseColor.a < 0.98) discard;", "\n if (diffuseColor.a >= 0.98) discard;"][parte] + `
        #endif`);
   };
 }
+
+const temVidro = ts => ts.some(t => { const d = t.image.data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 10 && d[i] < 250 && ++n > 20) return true; return false; });
 
 // devolve { grupo, caixa, animadas: [{n, fps, troca(quadro)}], aura: {cfg, tex} | null, anim: {clipes, poe(k, s)} | null, solta() }
 export function monta(THREE, buf) {
@@ -85,17 +88,24 @@ export function monta(THREE, buf) {
     };
     anim.poe(0, 0);
   }
+  // o jogo só desenha a frente de cada face (CULL do Cobblemon): sem isso o avesso das placas finas vaza (saia da Froslass, aquário do Chandelure)
+  const lado = c.frente ? THREE.FrontSide : THREE.DoubleSide;
   for (const k of c.camadas) {
     const ts = []; for (let i = 0; i < k.n; i++) { ts.push(tex(new Uint8Array(buf, o, c.w * c.h * 4), c.w, c.h, k.acesa)); o += c.w * c.h * 4; }
     // a camada acesa só clareia, nunca escurece: fica o mais claro dos dois (MaxEquation), com o alpha já embutido na cor
-    const m = k.acesa ? new THREE.MeshBasicMaterial({ map: ts[0], transparent: true, depthWrite: false, side: THREE.DoubleSide,
+    const m = k.acesa ? new THREE.MeshBasicMaterial({ map: ts[0], transparent: true, depthWrite: false, side: lado,
         blending: THREE.CustomBlending, blendEquation: THREE.MaxEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor,
         polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 })
-      : new THREE.MeshLambertMaterial({ map: ts[0], transparent: true, alphaTest: 0.04, side: THREE.DoubleSide, flatShading: v2 });
-    if (v2) cofreShader(THREE, m, c, anim);
-    const mesh = new THREE.Mesh(g, m); mesh.renderOrder = k.acesa ? 1 : 0; grupo.add(mesh); soltar.push(m);
-    if (v2) mesh.frustumCulled = false;   // a caixa da geometria embaralhada não é a da skin
-    if (k.n > 1 && k.fps) animadas.push({ n: k.n, fps: k.fps, troca: f => { m.map = ts[f]; } });
+      : new THREE.MeshLambertMaterial({ map: ts[0], transparent: true, alphaTest: 0.04, side: lado, flatShading: v2 });
+    // vidro (31/12/2026): desenhado depois do que é opaco e sem tapar, senão some o que está dentro (rosto do Gengar)
+    const vidro = v2 && c.anim && !k.acesa && temVidro(ts), ms = vidro ? [m, m.clone()] : [m];
+    ms.forEach((q, i) => {
+      if (v2) cofreShader(THREE, q, c, anim, vidro ? i + 1 : 0); if (i) q.side = THREE.DoubleSide;
+      if (i) q.depthWrite = false;
+      const mesh = new THREE.Mesh(g, q); mesh.renderOrder = k.acesa ? 1 : i * 2; grupo.add(mesh); soltar.push(q);
+      if (v2) mesh.frustumCulled = false;   // a caixa da geometria embaralhada não é a da skin
+    });
+    if (k.n > 1 && k.fps) animadas.push({ n: k.n, fps: k.fps, troca: f => { for (const q of ms) q.map = ts[f]; } });
   }
   let aura = null;
   if (c.aura) {
