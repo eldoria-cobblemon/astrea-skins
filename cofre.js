@@ -30,15 +30,22 @@ export function pega(cod) {
 // de lugar por s = (a*t + b) mod N. Mesma conta do tools/site_skins/cofre/embaralha.py.
 const PCG = `uint cofreH(uint x){ x = x * 747796405u + 2891336453u; x = ((x >> ((x >> 28u) + 4u)) ^ x) * 277803737u; return (x >> 22u) ^ x; }
 uniform uint cofreK; uniform vec3 cofreMin; uniform vec3 cofreTam; uniform uvec4 cofreB; uniform uint cofreLinhas;`;
-function cofreShader(THREE, m, c) {
+// Skin animada (31/12/2026): cada pedaço tem um número de grupo; a textura cofreA traz as matrizes prontas (3 texels por grupo, 1 linha por quadro).
+const ANIM = `uniform highp sampler2D cofreA; uniform vec3 cofreF; attribute float cofreG;
+vec3 cofreAnda(vec3 p){ int x = int(cofreG + 0.5) * 3; vec4 q = vec4(p, 1.0); vec3 r;
+  for (int i = 0; i < 3; i++) r[i] = dot(mix(texelFetch(cofreA, ivec2(x + i, int(cofreF.x)), 0), texelFetch(cofreA, ivec2(x + i, int(cofreF.y)), 0), cofreF.z), q);
+  return r; }`;
+function cofreShader(THREE, m, c, anim) {
+  m.customProgramCacheKey = () => "cofre" + (anim ? "A" : "");
   m.onBeforeCompile = s => {
     s.uniforms.cofreK = { value: c.k >>> 0 }; s.uniforms.cofreMin = { value: new THREE.Vector3(...c.min) };
     s.uniforms.cofreTam = { value: new THREE.Vector3(...c.tam) }; s.uniforms.cofreB = { value: new Uint32Array(c.b.slice(0, 4)) };
     s.uniforms.cofreLinhas = { value: c.b[4] >>> 0 };
-    s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\n" + PCG).replace("#include <begin_vertex>",
+    if (anim) { s.uniforms.cofreA = anim.tex; s.uniforms.cofreF = anim.f; }
+    s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\n" + PCG + (anim ? "\n" + ANIM : "")).replace("#include <begin_vertex>",
       `uvec3 cofreE = uvec3(position + 0.5); uint cofreI = uint(gl_VertexID) * 3u;
        uvec3 cofreQ = (cofreE - (uvec3(cofreH(cofreI ^ cofreK), cofreH((cofreI + 1u) ^ cofreK), cofreH((cofreI + 2u) ^ cofreK)) & 0xFFFFu)) & 0xFFFFu;
-       vec3 transformed = cofreMin + vec3(cofreQ) / 65535.0 * cofreTam;`);
+       vec3 transformed = cofreMin + vec3(cofreQ) / 65535.0 * cofreTam;` + (anim ? "\n transformed = cofreAnda(transformed);" : ""));
     s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\n" + PCG).replace("#include <map_fragment>",
       `#ifdef USE_MAP
        ivec2 cofreS = textureSize(map, 0); ivec2 cofreP = clamp(ivec2(floor(vMapUv * vec2(cofreS))), ivec2(0), cofreS - 1);
@@ -52,7 +59,7 @@ function cofreShader(THREE, m, c) {
   };
 }
 
-// devolve { grupo, caixa, animadas: [{n, fps, troca(quadro)}], aura: {cfg, tex} | null, solta() }
+// devolve { grupo, caixa, animadas: [{n, fps, troca(quadro)}], aura: {cfg, tex} | null, anim: {clipes, poe(k, s)} | null, solta() }
 export function monta(THREE, buf) {
   const nc = new DataView(buf).getUint32(0, true), c = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, nc)));
   let o = 4 + nc; const uv = new Float32Array(buf, o, c.n * 6); o += c.n * 24;
@@ -64,6 +71,20 @@ export function monta(THREE, buf) {
   if (!v2) g.computeVertexNormals();
   const soltar = [g], animadas = [], grupo = new THREE.Group();
   const tex = (dados, w, h, pre) => { const t = new THREE.DataTexture(dados, w, h); t.colorSpace = THREE.SRGBColorSpace; t.premultiplyAlpha = pre; t.needsUpdate = true; soltar.push(t); return t; };
+  let anim = null;
+  if (c.anim) {   // fica no fim do arquivo: diferenças entre quadros (int16) + grupo de cada triângulo
+    const a = c.anim, col = a.g * 12, ini = buf.byteLength - c.n - col * a.q * 2, d = new Int16Array(buf.slice(ini, ini + col * a.q * 2)), m = new Float32Array(d.length);
+    for (let i = 0; i < d.length; i++) { if (i >= col) d[i] += d[i - col]; m[i] = d[i] / 32767 * (i % 4 === 3 ? a.et : a.er); }
+    const t = new THREE.DataTexture(m, a.g * 3, a.q, THREE.RGBAFormat, THREE.FloatType); t.needsUpdate = true; soltar.push(t);
+    const gr = new Uint8Array(buf, buf.byteLength - c.n, c.n), gv = new Float32Array(c.n * 3); for (let i = 0; i < gv.length; i++) gv[i] = gr[i / 3 | 0];
+    g.setAttribute("cofreG", new THREE.BufferAttribute(gv, 1));
+    anim = { tex: { value: t }, f: { value: new THREE.Vector3() }, fps: a.fps, clipes: a.clipes };
+    anim.poe = (k, s) => {   // clipe k no segundo s; devolve false quando a ação acabou
+      const l = a.clipes[k], u = l.n - 1, q = l.laco ? s * a.fps % u : Math.min(s * a.fps, u), b = Math.min(q | 0, u - 1);
+      anim.f.value.set(l.i + b, l.i + b + 1, q - b); return l.laco || s * a.fps < u + (l.fim ? 1.5 * a.fps : 0);
+    };
+    anim.poe(0, 0);
+  }
   for (const k of c.camadas) {
     const ts = []; for (let i = 0; i < k.n; i++) { ts.push(tex(new Uint8Array(buf, o, c.w * c.h * 4), c.w, c.h, k.acesa)); o += c.w * c.h * 4; }
     // a camada acesa só clareia, nunca escurece: fica o mais claro dos dois (MaxEquation), com o alpha já embutido na cor
@@ -71,7 +92,7 @@ export function monta(THREE, buf) {
         blending: THREE.CustomBlending, blendEquation: THREE.MaxEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor,
         polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 })
       : new THREE.MeshLambertMaterial({ map: ts[0], transparent: true, alphaTest: 0.04, side: THREE.DoubleSide, flatShading: v2 });
-    if (v2) cofreShader(THREE, m, c);
+    if (v2) cofreShader(THREE, m, c, anim);
     const mesh = new THREE.Mesh(g, m); mesh.renderOrder = k.acesa ? 1 : 0; grupo.add(mesh); soltar.push(m);
     if (v2) mesh.frustumCulled = false;   // a caixa da geometria embaralhada não é a da skin
     if (k.n > 1 && k.fps) animadas.push({ n: k.n, fps: k.fps, troca: f => { m.map = ts[f]; } });
@@ -82,5 +103,5 @@ export function monta(THREE, buf) {
     for (let y = 0; y < h; y++) pra.set(de.subarray(y * w * 4, (y + 1) * w * 4), (h - 1 - y) * w * 4);
     aura = { cfg: c.aura, tex: tex(pra, w, h, false) };
   }
-  return { grupo, caixa: c.caixa, animadas, aura, solta: () => soltar.forEach(x => x.dispose()) };
+  return { grupo, caixa: c.caixa, animadas, aura, anim, solta: () => soltar.forEach(x => x.dispose()) };
 }
